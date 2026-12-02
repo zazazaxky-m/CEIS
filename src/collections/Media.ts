@@ -1,0 +1,53 @@
+import type { CollectionConfig } from 'payload'
+
+import { anyone, isStaff } from '@/access/roles'
+
+const webp = { format: 'webp' as const, options: { quality: 80 } }
+
+export const Media: CollectionConfig = {
+  slug: 'media',
+  labels: {
+    singular: { id: 'Media', en: 'Media' },
+    plural: { id: 'Media', en: 'Media' },
+  },
+  admin: {
+    group: { id: 'Konten', en: 'Content' },
+  },
+  access: {
+    read: anyone,
+    create: isStaff,
+    update: isStaff,
+    delete: isStaff,
+  },
+  fields: [
+    {
+      name: 'alt',
+      label: { id: 'Teks alternatif', en: 'Alt text' },
+      type: 'text',
+      required: true,
+      localized: true,
+    },
+    {
+      name: 'caption',
+      label: { id: 'Keterangan', en: 'Caption' },
+      type: 'text',
+      localized: true,
+    },
+    {
+      name: 'credit',
+      label: { id: 'Kredit foto', en: 'Photo credit' },
+      type: 'text',
+    },
+  ],
+  upload: {
+    mimeTypes: ['image/*'],
+    focalPoint: true,
+    formatOptions: webp,
+    imageSizes: [
+      { name: 'thumb', width: 400, formatOptions: webp },
+      { name: 'card', width: 800, formatOptions: webp },
+      { name: 'hero', width: 1600, formatOptions: webp },
+      { name: 'og', width: 1200, height: 630, position: 'centre', formatOptions: webp },
+    ],
+  },
+}

@@ -1,0 +1,14 @@
+# never bake secrets or local state into images
+.env
+.env.*
+!.env.example
+.git
+node_modules
+.next
+media
+test-results
+playwright-report
+blob-report
+coverage
+*.tsbuildinfo
+next-env.d.ts

@@ -1,0 +1,24 @@
+# Development database only. Run the app itself with `npm run dev`.
+# Uses Postgres 17 (already cached locally); see README for the version note.
+name: ceis-dev
+
+services:
+  db:
+    image: postgres:17.10-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ceis
+      POSTGRES_PASSWORD: ceis
+      POSTGRES_DB: ceis
+    ports:
+      - '127.0.0.1:5432:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ceis -d ceis']
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  pgdata:

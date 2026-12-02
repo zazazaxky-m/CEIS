@@ -1,0 +1,128 @@
+{
+  "meta": {
+    "siteName": "KK CEIS",
+    "titleTemplate": "%s · KK CEIS Telkom University",
+    "defaultTitle": "KK CEIS · Telkom University",
+    "description": "Kelompok Keahlian Control, Electronics and Intelligent Systems, Fakultas Teknik Elektro, Telkom University."
+  },
+  "a11y": {
+    "skipToContent": "Langsung ke konten",
+    "openMenu": "Buka menu",
+    "closeMenu": "Tutup menu",
+    "mainNav": "Navigasi utama",
+    "mobileNav": "Navigasi seluler",
+    "search": "Cari",
+    "home": "Beranda KK CEIS"
+  },
+  "nav": {
+    "home": "Beranda",
+    "researchers": "Peneliti",
+    "publications": "Publikasi",
+    "research": "Riset & Lab",
+    "news": "Berita",
+    "events": "Agenda",
+    "about": "Tentang",
+    "achievements": "Capaian",
+    "communityService": "Pengabdian Masyarakat",
+    "downloads": "Unduhan",
+    "contact": "Kontak",
+    "dashboard": "Dasbor Riset"
+  },
+  "header": {
+    "group": "Kelompok Keahlian",
+    "university": "Telkom University"
+  },
+  "language": {
+    "label": "Bahasa",
+    "switchTo": "Ganti ke Bahasa Inggris",
+    "id": "Bahasa Indonesia",
+    "en": "English"
+  },
+  "theme": {
+    "toggle": "Ganti tema",
+    "light": "Terang",
+    "dark": "Gelap",
+    "system": "Ikuti sistem"
+  },
+  "home": {
+    "hero": {
+      "searchLabel": "Cari di KK CEIS",
+      "searchPlaceholder": "Cari nama dosen, topik riset, atau publikasi",
+      "searchButton": "Cari",
+      "suggestions": "Populer",
+      "suggestionItems": [
+        "Robotika",
+        "Smart grid",
+        "Internet of Things",
+        "Sistem kendali"
+      ],
+      "slides": {
+        "lab": "Diskusi mahasiswa di laboratorium",
+        "iot": "Workshop IoT di SMAN Situraja, Mei 2025",
+        "campus": "Kampus Telkom University, Bandung"
+      },
+      "pause": "Jeda slideshow",
+      "play": "Putar slideshow",
+      "goTo": "Tampilkan foto {n}"
+    },
+    "stats": {
+      "title": "KK CEIS dalam angka",
+      "lecturers": "Dosen peneliti",
+      "groups": "Kelompok riset",
+      "labs": "Laboratorium",
+      "outreach": "Kegiatan pengabdian tercatat"
+    },
+    "news": {
+      "title": "Kabar dari CEIS",
+      "subtitle": "Kegiatan riset dan pengabdian masyarakat terbaru dari dosen dan mahasiswa.",
+      "all": "Semua berita",
+      "category": "Pengabdian Masyarakat",
+      "languageNote": "Sebagian berita ditulis dalam bahasa Inggris."
+    },
+    "people": {
+      "title": "Peneliti kami",
+      "subtitle": "{count} dosen dari tiga kelompok riset, dengan keahlian dari sistem kendali sampai rekayasa biomedis.",
+      "cta": "Buka direktori peneliti"
+    },
+    "groups": {
+      "title": "Tiga kelompok riset",
+      "subtitle": "Setiap kelompok punya laboratorium dan fokus riset sendiri.",
+      "head": "Ketua",
+      "labs": "Laboratorium",
+      "more": "Lihat kelompok riset"
+    },
+    "cta": {
+      "title": "Mari berkolaborasi",
+      "body": "Hubungi KK CEIS untuk kerja sama riset, pengabdian masyarakat, atau pemanfaatan laboratorium.",
+      "button": "Hubungi kami",
+      "secondary": "Cari pakar yang tepat"
+    }
+  },
+  "groups": {
+    "ASIC": {
+      "name": "Automation Systems and Intelligent Control",
+      "desc": "Sistem otomasi, kendali cerdas, robotika, dan Internet of Things."
+    },
+    "REAEE": {
+      "name": "Renewable Energy and Advanced Electrical Engineering",
+      "desc": "Energi terbarukan, smart grid, dan rekayasa elektro lanjut."
+    },
+    "EDES": {
+      "name": "Electronic Design",
+      "desc": "Perancangan rangkaian dan sistem elektronika."
+    }
+  },
+  "footer": {
+    "explore": "Jelajahi",
+    "research": "Riset",
+    "contact": "Kontak",
+    "rights": "© {year} KK CEIS, Telkom University.",
+    "backToTop": "Kembali ke atas"
+  },
+  "notFound": {
+    "label": "404",
+    "title": "Halaman tidak ditemukan",
+    "body": "Halaman yang Anda cari tidak ada atau belum tersedia. Situs ini masih dalam pengembangan.",
+    "home": "Kembali ke beranda"
+  }
+}

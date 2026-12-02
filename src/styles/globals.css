@@ -1,0 +1,136 @@
+/* Public site only. Never import this from the (payload) admin layout. */
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Design tokens — Telkom University campus identity.
+ * Red is the brand colour and is used with confidence (bands, buttons,
+ * highlights); maroon anchors the footer. Exact Tel-U values are pending the
+ * official brand guide: --red is the closest match until then.
+ */
+:root {
+  --paper: #ffffff;
+  --mist: #f4f5f7;
+  --ink: #17171a;
+  --slate: #5b5f68;
+  --line: #e4e5e9;
+  --red: #c4161c;
+  --red-deep: #9e1016;
+  --red-soft: #fdecec;
+  --maroon: #2b0a0d;
+  --maroon-line: #4a1a1e;
+  --on-dark: #f6f3f3;
+  --on-dark-muted: #c9b9ba;
+
+  --g-asic: #d97706;
+  --g-reaee: #0d9488;
+  --g-edes: #2563eb;
+}
+
+.dark {
+  --paper: #111113;
+  --mist: #1a1a1e;
+  --ink: #f2f2f3;
+  --slate: #a3a6ae;
+  --line: #2a2a30;
+  --red: #ef3b42;
+  --red-deep: #c4161c;
+  --red-soft: #3a1214;
+  --maroon: #1a0507;
+  --maroon-line: #36100f;
+
+  --g-asic: #f59e0b;
+  --g-reaee: #2dd4bf;
+  --g-edes: #60a5fa;
+}
+
+@theme inline {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), ui-serif, Georgia, serif;
+
+  --color-paper: var(--paper);
+  --color-mist: var(--mist);
+  --color-ink: var(--ink);
+  --color-slate: var(--slate);
+  --color-line: var(--line);
+  --color-red: var(--red);
+  --color-red-deep: var(--red-deep);
+  --color-red-soft: var(--red-soft);
+  --color-maroon: var(--maroon);
+  --color-maroon-line: var(--maroon-line);
+  --color-on-dark: var(--on-dark);
+  --color-on-dark-muted: var(--on-dark-muted);
+  --color-g-asic: var(--g-asic);
+  --color-g-reaee: var(--g-reaee);
+  --color-g-edes: var(--g-edes);
+
+  --animate-marquee: marquee var(--duration) infinite linear;
+  --animate-kenburns: kenburns 9s ease-out both;
+  --animate-progress: progress var(--slide-ms, 7000ms) linear both;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(calc(-100% - var(--gap)));
+    }
+  }
+  @keyframes kenburns {
+    from {
+      transform: scale(1.12) translate3d(1.5%, 1%, 0);
+    }
+    to {
+      transform: scale(1.02) translate3d(0, 0, 0);
+    }
+  }
+  @keyframes progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+}
+
+/* Editorial serif for headlines (optical size tuned for display) */
+@utility font-display {
+  font-family: var(--font-serif);
+  font-variation-settings: 'opsz' 72;
+  font-weight: 500;
+  letter-spacing: -0.018em;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+  }
+  :focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--red);
+    color: #fff;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

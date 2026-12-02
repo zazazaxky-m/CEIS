@@ -1,0 +1,128 @@
+{
+  "meta": {
+    "siteName": "KK CEIS",
+    "titleTemplate": "%s · CEIS Research Group, Telkom University",
+    "defaultTitle": "CEIS Research Group · Telkom University",
+    "description": "Control, Electronics and Intelligent Systems Research Group, School of Electrical Engineering, Telkom University."
+  },
+  "a11y": {
+    "skipToContent": "Skip to content",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "mainNav": "Main navigation",
+    "mobileNav": "Mobile navigation",
+    "search": "Search",
+    "home": "CEIS Research Group home"
+  },
+  "nav": {
+    "home": "Home",
+    "researchers": "Researchers",
+    "publications": "Publications",
+    "research": "Research & Labs",
+    "news": "News",
+    "events": "Events",
+    "about": "About",
+    "achievements": "Achievements",
+    "communityService": "Community Service",
+    "downloads": "Downloads",
+    "contact": "Contact",
+    "dashboard": "Research Dashboard"
+  },
+  "header": {
+    "group": "Research Group",
+    "university": "Telkom University"
+  },
+  "language": {
+    "label": "Language",
+    "switchTo": "Switch to Indonesian",
+    "id": "Bahasa Indonesia",
+    "en": "English"
+  },
+  "theme": {
+    "toggle": "Toggle theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "home": {
+    "hero": {
+      "searchLabel": "Search CEIS",
+      "searchPlaceholder": "Search lecturers, research topics or publications",
+      "searchButton": "Search",
+      "suggestions": "Popular",
+      "suggestionItems": [
+        "Robotics",
+        "Smart grid",
+        "Internet of Things",
+        "Control systems"
+      ],
+      "slides": {
+        "lab": "Students in a lab discussion",
+        "iot": "IoT workshop at SMAN Situraja, May 2025",
+        "campus": "Telkom University campus, Bandung"
+      },
+      "pause": "Pause slideshow",
+      "play": "Play slideshow",
+      "goTo": "Show photo {n}"
+    },
+    "stats": {
+      "title": "CEIS in numbers",
+      "lecturers": "Lecturers",
+      "groups": "Research groups",
+      "labs": "Laboratories",
+      "outreach": "Community programmes recorded"
+    },
+    "news": {
+      "title": "News from CEIS",
+      "subtitle": "The latest research and community service activities by our lecturers and students.",
+      "all": "All news",
+      "category": "Community Service",
+      "languageNote": "Most news is published in Indonesian."
+    },
+    "people": {
+      "title": "Our researchers",
+      "subtitle": "{count} lecturers across three research groups, with expertise ranging from control systems to biomedical engineering.",
+      "cta": "Open the researcher directory"
+    },
+    "groups": {
+      "title": "Three research groups",
+      "subtitle": "Each group has its own laboratories and research focus.",
+      "head": "Head",
+      "labs": "Laboratories",
+      "more": "View research group"
+    },
+    "cta": {
+      "title": "Let's work together",
+      "body": "Contact CEIS about research collaboration, community programmes or use of our laboratories.",
+      "button": "Contact us",
+      "secondary": "Find the right expert"
+    }
+  },
+  "groups": {
+    "ASIC": {
+      "name": "Automation Systems and Intelligent Control",
+      "desc": "Automation systems, intelligent control, robotics and the Internet of Things."
+    },
+    "REAEE": {
+      "name": "Renewable Energy and Advanced Electrical Engineering",
+      "desc": "Renewable energy, smart grids and advanced electrical engineering."
+    },
+    "EDES": {
+      "name": "Electronic Design",
+      "desc": "Design of electronic circuits and systems."
+    }
+  },
+  "footer": {
+    "explore": "Explore",
+    "research": "Research",
+    "contact": "Contact",
+    "rights": "© {year} CEIS Research Group, Telkom University.",
+    "backToTop": "Back to top"
+  },
+  "notFound": {
+    "label": "404",
+    "title": "Page not found",
+    "body": "The page you are looking for does not exist or is not available yet. This site is still under development.",
+    "home": "Back to home"
+  }
+}

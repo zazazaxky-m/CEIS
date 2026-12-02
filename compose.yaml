@@ -1,0 +1,64 @@
+# Production stack for one KK site: PostgreSQL + the Next.js/Payload app.
+# The app is bound to loopback; a reverse proxy (Caddy) terminates HTTPS in front of it.
+#
+#   docker compose build
+#   docker compose up -d db
+#   docker compose run --rm migrate                 # apply database migrations
+#   docker compose run --rm migrate npm run seed    # first install only
+#   docker compose up -d app
+#
+# All settings come from .env (see .env.example). Changing NEXT_PUBLIC_SITE_URL
+# requires a rebuild, because it is inlined at build time.
+name: ceis2
+
+x-build: &build
+  context: .
+  args:
+    NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:?Set NEXT_PUBLIC_SITE_URL in .env}
+
+services:
+  db:
+    image: postgres:17.10-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ceis
+      POSTGRES_DB: ceis
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ceis -d ceis']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  app:
+    image: ceis2-app:local
+    build:
+      <<: *build
+      target: app
+    env_file: .env
+    restart: unless-stopped
+    ports:
+      - '127.0.0.1:${APP_PORT:-3410}:3000'
+    volumes:
+      - media:/app/media
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # one-off tasks (migrations, seed); not started by `up`
+  migrate:
+    image: ceis2-tools:local
+    build:
+      <<: *build
+      target: tools
+    env_file: .env
+    profiles: ['tools']
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:
+  media:
