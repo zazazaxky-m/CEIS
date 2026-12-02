@@ -14,7 +14,7 @@ export const getPayloadClient = () => getPayload({ config })
  * Cache in production (invalidated by tags on CMS publish / sync); in
  * development always read fresh so seeds and edits show up immediately.
  */
-const cached = <T>(fn: () => Promise<T>, key: string[], tags: string[]) =>
+export const cached = <T>(fn: () => Promise<T>, key: string[], tags: string[]) =>
   process.env.NODE_ENV === 'development' ? fn : unstable_cache(fn, key, { tags, revalidate: 86400 })
 
 async function fetchSite(): Promise<Site | null> {
@@ -47,5 +47,5 @@ export const getSiteSettings = (locale: Locale) =>
       return res.docs[0] ?? null
     },
     ['site-settings', SITE_SLUG, locale],
-    ['site-settings', `site:${SITE_SLUG}`],
+    ['site-settings', 'home', `site:${SITE_SLUG}`],
   )()

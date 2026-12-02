@@ -17,8 +17,8 @@ Prasyarat: Node.js 24 LTS (26.13+ juga bisa) dan Docker.
    - `npm install`: memasang dependensi.
    - `npm run db:up`: menyalakan Postgres dev di `localhost:5432` (`compose.dev.yaml`).
    - `npm run migrate`: menerapkan migrasi database.
-   - `npm run seed`: mengisi situs CEIS dan kk-demo, pengaturan situs, serta akun admin dari `.env`.
-   - `node scripts/fetch-legacy-assets.mjs`: mengunduh foto sementara ke `public/legacy/`.
+   - `node scripts/fetch-legacy-assets.mjs`: mengunduh foto dari web CEIS lama ke `public/legacy/`.
+   - `npm run seed`: membuat situs CEIS dan kk-demo, akun admin dari `.env`, lalu memasukkan isi awal (berita, dosen, kelompok riset, lab, foto beranda) ke CMS.
    - `npm run dev`: menyalakan dev server.
 
 - Situs: http://localhost:3000/id
@@ -39,7 +39,24 @@ Prasyarat: Node.js 24 LTS (26.13+ juga bisa) dan Docker.
 | `npm run generate:importmap` | Perbarui import map admin (setelah menambah plugin/komponen admin) |
 | `npm run seed` | Isi data dev (idempoten) |
 
+Seed aman dijalankan berulang: data yang sudah ada di CMS tidak ditimpa, hanya yang belum ada yang dibuat. Pengecualiannya password akun admin, yang selalu disamakan dengan `.env`.
+
 Untuk Playwright lokal, isi `PW_CHROMIUM_PATH` di `.env` dengan Chromium yang sudah terpasang. Dengan begitu browser tidak perlu diunduh lagi. Di CI, browser dipasang otomatis.
+
+## Yang bisa diubah lewat CMS
+
+Semua isi beranda diambil dari CMS, jadi tidak perlu mengubah kode:
+
+| Menu CMS | Isi |
+|---|---|
+| **Pengaturan situs** | Nama situs, judul dan teks hero, foto slideshow (maks. 8), kata kunci populer, angka di band merah, judul tiap seksi, banner kolaborasi, warna tema (maroon dan emas), kontak, media sosial |
+| **Berita** | Judul, ringkasan, foto, kategori, tanggal, link artikel. Bisa disimpan sebagai draf dulu |
+| **Dosen** | Nama dan gelar, kode, foto, keahlian, kelompok riset, urutan, status tampil/sembunyi |
+| **Kelompok riset** | Kode, nama, deskripsi, ketua, warna, urutan |
+| **Laboratorium** | Nama, kelompok riset, deskripsi, urutan |
+| **Media** | Semua foto. Titik fokus foto bisa diatur supaya potongan gambar pas |
+
+Angka di band merah bisa diisi manual atau dihitung otomatis (jumlah dosen aktif, kelompok riset, lab, atau berita). Perubahan tampil di situs begitu disimpan. Teks UI kecil (menu, tombol) tetap ada di `messages/`.
 
 ## Aturan penting
 
@@ -55,14 +72,15 @@ Untuk Playwright lokal, isi `PW_CHROMIUM_PATH` di `.env` dengan Chromium yang su
 src/
   app/(frontend)/[locale]/   halaman publik (root layout, beranda, 404)
   app/(payload)/             admin dan REST API Payload (hasil generate)
-  collections/               koleksi Payload (Sites, SiteSettings, Media, Users, …)
+  collections/               koleksi Payload (Sites, SiteSettings, Posts, Lecturers, Units, Labs, Media, Users)
   access/  hooks/            aturan akses dan revalidation
   i18n/  proxy.ts            routing dua bahasa (next-intl)
   components/                layout (header/footer) dan seksi beranda
-  lib/                       data loader (site, settings), SEO
+  lib/                       data loader (site, settings, content), SEO
+  content/legacy.ts          isi awal dari web lama, dipakai seed
   migrations/                migrasi database
 messages/                    teks UI id/en
-scripts/                     seed, start standalone
+scripts/                     seed (+ impor isi awal), start standalone
 tests/unit  tests/e2e        Vitest dan Playwright
 ```
 
@@ -94,7 +112,7 @@ Migrasi database:
 docker compose run --rm migrate
 ```
 
-Isi data awal (hanya saat instalasi pertama):
+Isi data awal: situs, akun admin, dan isi awal dari web lama. Aman diulang, isi yang sudah diubah di CMS tidak ditimpa:
 
 ```bash
 docker compose run --rm migrate npm run seed
@@ -108,7 +126,9 @@ docker compose up -d app
 
 Saat update kode, jalankan `docker compose build`, lalu `docker compose run --rm migrate`, lalu `docker compose up -d app`. Kalau `NEXT_PUBLIC_SITE_URL` berubah, image wajib dibangun ulang, karena nilainya ditanam saat build.
 
-Di jaringan kampus Tel-U, web CEIS lama tidak bisa diakses dari dalam. Saat build, foto sementara otomatis diambil dari salinannya di `https://ceis2.zacky.cloud`, dan pesan "old CEIS site unreachable" itu normal.
+Foto yang diunggah lewat CMS disimpan di volume Docker `media`. Volume ini (dan `pgdata`) yang perlu dibackup.
+
+Di jaringan kampus Tel-U, web CEIS lama tidak bisa diakses dari dalam. Saat build, foto awal otomatis diambil dari salinannya di `https://ceis2.zacky.cloud`, dan pesan "old CEIS site unreachable" itu normal.
 
 Contoh blok Caddy:
 
@@ -122,5 +142,5 @@ ceis2.zacky.cloud {
 ## Catatan
 
 - **Postgres dev memakai 17.10.** Image ini sudah ada di mesin pengembang, jadi tidak perlu mengunduh 18. Versi produksi diputuskan saat deploy (M4).
-- **Warna `--brand` di `globals.css` masih placeholder merah Tel-U.** Ganti setelah brand guide resmi diterima.
+- **Warna maroon dan emas bisa diganti di CMS** (Pengaturan situs → Tema). Nilai bawaan ada di `globals.css`, dan sebaiknya disesuaikan setelah brand guide resmi Tel-U diterima.
 - **Rencana lengkap dan milestone M0–M4:** lihat dokumen rencana proyek.

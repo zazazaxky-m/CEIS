@@ -9,6 +9,7 @@ import { SiteFooter } from '@/components/layout/SiteFooter'
 import { SiteHeader } from '@/components/layout/SiteHeader'
 import { ThemeProvider } from '@/components/layout/ThemeProvider'
 import { routing } from '@/i18n/routing'
+import { getUnits, themeCss } from '@/lib/content'
 import { getSiteSettings } from '@/lib/site'
 import '@/styles/globals.css'
 
@@ -52,10 +53,17 @@ export default async function LocaleLayout({ children, params }: Props) {
   if (!hasLocale(routing.locales, locale)) notFound()
   setRequestLocale(locale)
 
-  const [t, settings] = await Promise.all([getTranslations('a11y'), getSiteSettings(locale)])
+  const [t, settings, units] = await Promise.all([getTranslations('a11y'), getSiteSettings(locale), getUnits(locale)])
+  // colours chosen in CMS → Site settings → Theme (validated #rrggbb only)
+  const theme = themeCss(settings?.theme)
 
   return (
     <html lang={locale} suppressHydrationWarning className={`${jakarta.variable} ${newsreader.variable}`}>
+      {theme ? (
+        <head>
+          <style id="cms-theme">{theme}</style>
+        </head>
+      ) : null}
       <body className="flex min-h-dvh flex-col antialiased">
         <NextIntlClientProvider>
           <ThemeProvider>
@@ -69,7 +77,7 @@ export default async function LocaleLayout({ children, params }: Props) {
             <main id="main" className="flex-1">
               {children}
             </main>
-            <SiteFooter settings={settings} />
+            <SiteFooter settings={settings} units={units} />
           </ThemeProvider>
         </NextIntlClientProvider>
       </body>

@@ -1,6 +1,8 @@
+import path from 'path'
 import type { CollectionConfig } from 'payload'
 
 import { anyone, isStaff } from '@/access/roles'
+import { revalidateAfterChange, revalidateAfterDelete } from '@/hooks/revalidate'
 
 const webp = { format: 'webp' as const, options: { quality: 80 } }
 
@@ -43,7 +45,13 @@ export const Media: CollectionConfig = {
       type: 'text',
     },
   ],
+  hooks: {
+    afterChange: [revalidateAfterChange(() => ['home'])],
+    afterDelete: [revalidateAfterDelete(() => ['home'])],
+  },
   upload: {
+    // <cwd>/media: ./media in development, /app/media (a volume) in Docker
+    staticDir: process.env.MEDIA_DIR || path.resolve(process.cwd(), 'media'),
     mimeTypes: ['image/*'],
     focalPoint: true,
     formatOptions: webp,

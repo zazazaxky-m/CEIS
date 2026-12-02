@@ -63,6 +63,9 @@ services:
     env_file: .env
     environment: *db-url
     profiles: ['tools']
+    # the seed uploads the starter photos into the same media volume the app serves
+    volumes:
+      - media:/app/media
     depends_on:
       db:
         condition: service_healthy

@@ -58,7 +58,7 @@ jobs:
 
       - run: npm run test:unit
 
-      # interim photos from the old CEIS site (gitignored), until M1 moves them into the CMS
+      # starter photos from the old CEIS site (gitignored); the seed uploads them into the CMS
       - run: node scripts/fetch-legacy-assets.mjs
 
       - run: npm run migrate

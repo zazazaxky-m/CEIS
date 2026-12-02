@@ -19,7 +19,7 @@ ARG NEXT_PUBLIC_SITE_URL=http://localhost:3000
 ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
-# interim photos from the old CEIS site (gitignored), until M1 moves them into the CMS
+# starter photos from the old CEIS site (gitignored); `npm run seed` uploads them into the CMS
 RUN node scripts/fetch-legacy-assets.mjs
 # `next build` never connects to the database (no page is prerendered at build
 # time); these placeholders only satisfy config parsing.
@@ -40,4 +40,6 @@ CMD ["node", "server.js"]
 
 FROM build AS tools
 ENV NODE_ENV=production
+# same owner as the app user, so a fresh media volume created by the seed stays writable for uploads
+RUN mkdir -p media && chown 1001:1001 media
 CMD ["npm", "run", "migrate"]

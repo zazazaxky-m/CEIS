@@ -3,11 +3,17 @@
  *   npm run seed
  *
  * Creates the CEIS site, a second demo site (proves multi-tenant isolation),
- * bilingual site settings for both, and an admin account taken from
- * SEED_ADMIN_EMAIL / SEED_ADMIN_PASSWORD in .env.
+ * bilingual site settings for both, an admin account taken from
+ * SEED_ADMIN_EMAIL / SEED_ADMIN_PASSWORD in .env, and imports the starter
+ * content from the old CEIS site into the CMS (scripts/lib/importLegacy.ts).
+ *
+ * Content that already exists is left alone, so running it again never
+ * overwrites what editors changed in the CMS.
  */
 import config from '@payload-config'
 import { getPayload, type Payload } from 'payload'
+
+import { importLegacy } from './lib/importLegacy'
 
 const context = { skipRevalidate: true }
 
@@ -117,20 +123,16 @@ async function upsertSite(payload: Payload, s: SiteSeed) {
     limit: 1,
     depth: 0,
   })
-  const settings = existingSettings.docs[0]
-    ? await payload.update({
-        collection: 'site-settings',
-        id: existingSettings.docs[0].id,
-        locale: 'id',
-        data: settingsFor('id'),
-        context,
-      })
-    : await payload.create({
-        collection: 'site-settings',
-        locale: 'id',
-        data: { ...settingsFor('id'), tenant: site.id },
-        context,
-      })
+  if (existingSettings.docs[0]) {
+    payload.logger.info(`Site "${s.slug}" (#${site.id}) ready; its settings already exist and were kept`)
+    return site
+  }
+  const settings = await payload.create({
+    collection: 'site-settings',
+    locale: 'id',
+    data: { ...settingsFor('id'), tenant: site.id },
+    context,
+  })
   await payload.update({
     collection: 'site-settings',
     id: settings.id,
@@ -172,7 +174,11 @@ async function upsertAdmin(payload: Payload) {
 }
 
 const payload = await getPayload({ config })
-for (const s of SITES) await upsertSite(payload, s)
+const created = new Map<string, Awaited<ReturnType<typeof upsertSite>>>()
+for (const s of SITES) created.set(s.slug, await upsertSite(payload, s))
 await upsertAdmin(payload)
+// starter content (news, lecturers, groups, labs, home settings) for the main site
+const main = created.get(process.env.SITE_SLUG || 'ceis')
+if (main) await importLegacy(payload, main.id)
 payload.logger.info('Seed finished.')
 process.exit(0)

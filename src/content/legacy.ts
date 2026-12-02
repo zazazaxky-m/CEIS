@@ -1,11 +1,12 @@
 /**
- * INTERIM CONTENT taken from the old KK CEIS WordPress site
- * (https://ceis.rg.telkomuniversity.ac.id) so the redesigned home page shows
- * real people, news and photos. Replaced by the Payload collections in M1
- * (posts, units, labs) and M2 (lecturers). Photos are downloaded by
- * `node scripts/fetch-legacy-assets.mjs` into public/legacy/.
+ * Starter content taken from the old KK CEIS WordPress site
+ * (https://ceis.rg.telkomuniversity.ac.id). It is imported once into the CMS
+ * by `npm run seed` (scripts/import-legacy.ts); after that everything is
+ * edited in the CMS and this file is only the source of the first import.
+ * Photos are downloaded by `node scripts/fetch-legacy-assets.mjs` into
+ * public/legacy/.
  */
-import type { GroupCode } from '@/components/layout/nav'
+export type GroupCode = 'ASIC' | 'REAEE' | 'EDES'
 
 export type LegacyNews = {
   id: number
@@ -391,3 +392,107 @@ export const LEGACY_LECTURERS: LegacyLecturer[] = [
     expertise: "Embedded System, Digital Design"
   }
 ]
+
+type Bilingual = { id: string; en: string }
+
+export type LegacyGroup = {
+  code: GroupCode
+  slug: string
+  color: 'maroon' | 'gold' | 'slate'
+  /** lecturer code of the head */
+  headCode: string
+  name: Bilingual
+  description: Bilingual
+  labs: string[]
+}
+
+/** Research groups and labs as listed on the old site (pages 5680/5682/5684). */
+export const LEGACY_GROUPS: LegacyGroup[] = [
+  {
+    code: 'ASIC',
+    slug: 'asic',
+    color: 'maroon',
+    headCode: 'EWS',
+    name: { id: 'Automation Systems and Intelligent Control', en: 'Automation Systems and Intelligent Control' },
+    description: {
+      id: 'Sistem otomasi, kendali cerdas, robotika, dan Internet of Things.',
+      en: 'Automation systems, intelligent control, robotics and the Internet of Things.',
+    },
+    labs: ['INACOS', 'EIRRG (Robotika)', 'ELITIA & IoT', 'Engineering Service Community'],
+  },
+  {
+    code: 'REAEE',
+    slug: 'reaee',
+    color: 'gold',
+    headCode: 'MKH',
+    name: {
+      id: 'Renewable Energy and Advanced Electrical Engineering',
+      en: 'Renewable Energy and Advanced Electrical Engineering',
+    },
+    description: {
+      id: 'Energi terbarukan, smart grid, dan rekayasa elektro lanjut.',
+      en: 'Renewable energy, smart grids and advanced electrical engineering.',
+    },
+    labs: ['Renewable Energy & Smart Grid', 'BioSPIN', 'Mikroprosesor & Antarmuka', 'Teknik Digital'],
+  },
+  {
+    code: 'EDES',
+    slug: 'edes',
+    color: 'slate',
+    headCode: 'RZD',
+    name: { id: 'Electronic Design', en: 'Electronic Design' },
+    description: {
+      id: 'Perancangan rangkaian dan sistem elektronika.',
+      en: 'Design of electronic circuits and systems.',
+    },
+    labs: ['Electronic Design'],
+  },
+]
+
+/** Home page settings as they looked before the content moved into the CMS. */
+export const LEGACY_HOME = {
+  slides: [
+    { image: '/legacy/hero-lab-elitia.jpg', alt: { id: 'Mahasiswa berdiskusi di laboratorium', en: 'Students in a lab discussion' }, caption: { id: 'Diskusi mahasiswa di laboratorium', en: 'Students in a lab discussion' }, focal: [50, 35] },
+    { image: '/legacy/hero-iot-workshop.jpg', alt: { id: 'Peserta workshop IoT di SMAN Situraja', en: 'IoT workshop participants at SMAN Situraja' }, caption: { id: 'Workshop IoT di SMAN Situraja, Mei 2025', en: 'IoT workshop at SMAN Situraja, May 2025' }, focal: [50, 40] },
+    { image: '/legacy/hero-campus.jpg', alt: { id: 'Gedung Telkom University dari udara', en: 'Telkom University building from the air' }, caption: { id: 'Kampus Telkom University, Bandung', en: 'Telkom University campus, Bandung' }, focal: [60, 50] },
+  ],
+  suggestions: {
+    id: ['Robotika', 'Smart grid', 'Internet of Things', 'Sistem kendali'],
+    en: ['Robotics', 'Smart grid', 'Internet of Things', 'Control systems'],
+  },
+  stats: [
+    { source: 'lecturers', label: { id: 'Dosen peneliti', en: 'Lecturers' } },
+    { source: 'units', label: { id: 'Kelompok riset', en: 'Research groups' } },
+    { source: 'labs', label: { id: 'Laboratorium', en: 'Laboratories' } },
+    // the old site's "Pengabdian Masyarakat" category held 44 posts
+    { source: 'manual', value: 44, label: { id: 'Kegiatan pengabdian tercatat', en: 'Community programmes recorded' } },
+  ],
+  sections: {
+    newsTitle: { id: 'Kabar dari CEIS', en: 'News from CEIS' },
+    newsSubtitle: {
+      id: 'Kegiatan riset dan pengabdian masyarakat terbaru dari dosen dan mahasiswa.',
+      en: 'The latest research and community service activities by our lecturers and students.',
+    },
+    peopleTitle: { id: 'Peneliti kami', en: 'Our researchers' },
+    peopleSubtitle: {
+      id: '{count} dosen dari tiga kelompok riset, dengan keahlian dari sistem kendali sampai rekayasa biomedis.',
+      en: '{count} lecturers across three research groups, with expertise ranging from control systems to biomedical engineering.',
+    },
+    groupsTitle: { id: 'Tiga kelompok riset', en: 'Three research groups' },
+    groupsSubtitle: {
+      id: 'Setiap kelompok punya laboratorium dan fokus riset sendiri.',
+      en: 'Each group has its own laboratories and research focus.',
+    },
+  },
+  cta: {
+    title: { id: 'Mari berkolaborasi', en: "Let's work together" },
+    body: {
+      id: 'Hubungi KK CEIS untuk kerja sama riset, pengabdian masyarakat, atau pemanfaatan laboratorium.',
+      en: 'Contact CEIS about research collaboration, community programmes or use of our laboratories.',
+    },
+    primaryLabel: { id: 'Hubungi kami', en: 'Contact us' },
+    secondaryLabel: { id: 'Cari pakar yang tepat', en: 'Find the right expert' },
+    image: '/legacy/extra-robotkit-2.jpg',
+    imageAlt: { id: 'Kegiatan pengabdian masyarakat di aula sekolah', en: 'Community programme in a school hall' },
+  },
+} as const

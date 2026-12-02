@@ -10,6 +10,7 @@ import { NewsSection } from '@/components/home/NewsSection'
 import { PeopleMarquee } from '@/components/home/PeopleMarquee'
 import { StatsBand } from '@/components/home/StatsBand'
 import { routing } from '@/i18n/routing'
+import { getHomeData, resolveStats } from '@/lib/content'
 import { getSiteSettings } from '@/lib/site'
 import { localeAlternates } from '@/lib/seo'
 
@@ -21,20 +22,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { alternates: localeAlternates('/', locale) }
 }
 
+/** Every section reads its content from the CMS; empty sections are left out. */
 export default async function HomePage({ params }: Props) {
   const { locale } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
   setRequestLocale(locale)
-  const settings = await getSiteSettings(locale)
+  const [settings, data] = await Promise.all([getSiteSettings(locale), getHomeData(locale)])
+  const sections = settings?.sections
 
   return (
     <>
       <Hero locale={locale} home={settings?.home} />
-      <StatsBand />
-      <NewsSection locale={locale} />
-      <PeopleMarquee />
-      <GroupCards />
-      <CollabCta />
+      <StatsBand stats={resolveStats(settings, data.counts)} />
+      <NewsSection locale={locale} posts={data.posts} title={sections?.newsTitle} subtitle={sections?.newsSubtitle} />
+      <PeopleMarquee lecturers={data.lecturers} units={data.units} title={sections?.peopleTitle} subtitle={sections?.peopleSubtitle} />
+      <GroupCards units={data.units} labs={data.labs} lecturers={data.lecturers} title={sections?.groupsTitle} subtitle={sections?.groupsSubtitle} />
+      <CollabCta cta={settings?.cta} />
     </>
   )
 }

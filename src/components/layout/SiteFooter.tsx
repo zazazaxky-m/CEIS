@@ -1,12 +1,12 @@
 import { getTranslations } from 'next-intl/server'
 
 import { Link } from '@/i18n/navigation'
-import type { SiteSetting } from '@/payload-types'
+import type { SiteSetting, Unit } from '@/payload-types'
 
 import { Container } from './Container'
-import { PRIMARY_NAV, RESEARCH_GROUPS, SECONDARY_NAV } from './nav'
+import { PRIMARY_NAV, SECONDARY_NAV } from './nav'
 
-export async function SiteFooter({ settings }: { settings: SiteSetting | null }) {
+export async function SiteFooter({ settings, units }: { settings: SiteSetting | null; units: Unit[] }) {
   const t = await getTranslations()
   const year = new Date().getFullYear()
   const contact = settings?.contact
@@ -38,13 +38,13 @@ export async function SiteFooter({ settings }: { settings: SiteSetting | null })
         <div>
           <h2 className="text-gold-light text-sm font-bold">{t('footer.research')}</h2>
           <ul className="mt-4 space-y-4 text-[15px]">
-            {RESEARCH_GROUPS.map((g) => (
-              <li key={g.code} className="flex gap-3">
+            {units.map((g) => (
+              <li key={g.id} className="flex gap-3">
                 <span aria-hidden className="bg-gold mt-1.5 size-2.5 shrink-0 rotate-45 rounded-[2px]" />
                 <Link href={{ pathname: '/groups/[slug]', params: { slug: g.slug } }} className="group">
                   <span className="font-semibold text-white">{g.code}</span>
                   <span className="text-on-dark-muted block leading-snug transition-colors group-hover:text-white">
-                    {t(`groups.${g.code}.name`)}
+                    {g.name}
                   </span>
                 </Link>
               </li>

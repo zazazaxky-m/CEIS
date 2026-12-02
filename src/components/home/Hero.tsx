@@ -5,22 +5,23 @@ import { Container } from '@/components/layout/Container'
 import { BlurFade } from '@/components/ui/BlurFade'
 import { getPathname, Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
+import { mediaPosition, mediaSrc } from '@/lib/media'
 import type { SiteSetting } from '@/payload-types'
 
 import { HeroSlideshow, type Slide } from './HeroSlideshow'
 
 type Props = { locale: Locale; home: SiteSetting['home'] | undefined }
 
+/** Headline, slideshow photos and popular searches are edited in CMS → Site settings → Home. */
 export async function Hero({ locale, home }: Props) {
   const t = await getTranslations('home.hero')
-  const suggestions = t.raw('suggestionItems') as string[]
+  const cmsSuggestions = (home?.suggestions ?? []).map((s) => s.text).filter(Boolean)
+  const suggestions = cmsSuggestions.length ? cmsSuggestions : (t.raw('suggestionItems') as string[])
 
-  // Interim photos from the old CEIS site; replaced by CMS media in M1.
-  const slides: Slide[] = [
-    { src: '/legacy/hero-lab-elitia.jpg', caption: t('slides.lab'), position: '50% 35%' },
-    { src: '/legacy/hero-iot-workshop.jpg', caption: t('slides.iot'), position: '50% 40%' },
-    { src: '/legacy/hero-campus.jpg', caption: t('slides.campus'), position: '60% 50%' },
-  ]
+  const slides: Slide[] = (home?.slides ?? []).flatMap((s) => {
+    const src = mediaSrc(s.image)
+    return src ? [{ src, caption: s.caption ?? '', position: mediaPosition(s.image) }] : []
+  })
 
   return (
     <HeroSlideshow
@@ -32,7 +33,7 @@ export async function Hero({ locale, home }: Props) {
           {home?.heroEyebrow ? (
             <BlurFade inView={false} delay={0.05}>
               <p className="flex items-center gap-3 text-[15px] text-white/85">
-                <span aria-hidden className="bg-gold h-[3px] w-8 rounded-full" />
+                <span aria-hidden className="bg-gold h-[3px] w-8 shrink-0 rounded-full" />
                 {home.heroEyebrow}
               </p>
             </BlurFade>
@@ -74,18 +75,20 @@ export async function Hero({ locale, home }: Props) {
                 {t('searchButton')}
               </button>
             </form>
-            <div className="mt-4 flex flex-wrap items-center gap-2 text-sm text-white/80">
-              <span>{t('suggestions')}:</span>
-              {suggestions.map((s) => (
-                <Link
-                  key={s}
-                  href={{ pathname: '/search', query: { q: s } }}
-                  className="rounded-full border border-white/25 bg-white/10 px-3 py-1 backdrop-blur-sm transition-colors hover:border-gold-light hover:bg-white/20"
-                >
-                  {s}
-                </Link>
-              ))}
-            </div>
+            {suggestions.length ? (
+              <div className="mt-4 flex flex-wrap items-center gap-2 text-sm text-white/80">
+                <span>{t('suggestions')}:</span>
+                {suggestions.map((s) => (
+                  <Link
+                    key={s}
+                    href={{ pathname: '/search', query: { q: s } }}
+                    className="hover:border-gold-light rounded-full border border-white/25 bg-white/10 px-3 py-1 backdrop-blur-sm transition-colors hover:bg-white/20"
+                  >
+                    {s}
+                  </Link>
+                ))}
+              </div>
+            ) : null}
           </BlurFade>
         </div>
       </Container>

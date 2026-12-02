@@ -9,9 +9,13 @@ import sharp from 'sharp'
 import { fileURLToPath } from 'url'
 
 import { hasRole } from './access/roles'
+import { Labs } from './collections/Labs'
+import { Lecturers } from './collections/Lecturers'
 import { Media } from './collections/Media'
+import { Posts } from './collections/Posts'
 import { Sites } from './collections/Sites'
 import { SiteSettings } from './collections/SiteSettings'
+import { Units } from './collections/Units'
 import { Users } from './collections/Users'
 import type { Config } from './payload-types'
 
@@ -40,8 +44,8 @@ export default buildConfig({
       afterNavLinks: ['/components/admin/ViewSiteLink#ViewSiteLink'],
     },
   },
-  // Dashboard order: content first, system last
-  collections: [SiteSettings, Media, Users, Sites],
+  // Dashboard order: content, research, then system
+  collections: [SiteSettings, Posts, Media, Lecturers, Units, Labs, Users, Sites],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   graphQL: {
@@ -79,6 +83,10 @@ export default buildConfig({
       tenantsSlug: 'sites',
       collections: {
         media: {},
+        posts: {},
+        lecturers: {},
+        units: {},
+        labs: {},
         'site-settings': { isGlobal: true },
       },
       userHasAccessToAllTenants: (user) => hasRole(user, 'admin'),

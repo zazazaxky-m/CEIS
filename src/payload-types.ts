@@ -68,7 +68,11 @@ export interface Config {
   blocks: {};
   collections: {
     'site-settings': SiteSetting;
+    posts: Post;
     media: Media;
+    lecturers: Lecturer;
+    units: Unit;
+    labs: Lab;
     users: User;
     sites: Site;
     'payload-kv': PayloadKv;
@@ -79,7 +83,11 @@ export interface Config {
   collectionsJoins: {};
   collectionsSelect: {
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
+    posts: PostsSelect<false> | PostsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    lecturers: LecturersSelect<false> | LecturersSelect<true>;
+    units: UnitsSelect<false> | UnitsSelect<true>;
+    labs: LabsSelect<false> | LabsSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     sites: SitesSelect<false> | SitesSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -141,6 +149,55 @@ export interface SiteSetting {
     heroEyebrow?: string | null;
     heroHeadline?: string | null;
     heroSubheadline?: string | null;
+    /**
+     * Changes every 7 seconds. Use landscape photos of at least 1600 px; set the focal point in Media so faces are not cropped.
+     */
+    slides?:
+      | {
+          image: number | Media;
+          caption?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * Buttons under the hero search box.
+     */
+    suggestions?:
+      | {
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  stats?:
+    | {
+        source: 'manual' | 'lecturers' | 'units' | 'labs' | 'posts';
+        value?: number | null;
+        label: string;
+        id?: string | null;
+      }[]
+    | null;
+  sections?: {
+    newsTitle?: string | null;
+    newsSubtitle?: string | null;
+    peopleTitle?: string | null;
+    /**
+     * {count} becomes the number of active lecturers.
+     */
+    peopleSubtitle?: string | null;
+    groupsTitle?: string | null;
+    groupsSubtitle?: string | null;
+  };
+  cta?: {
+    title?: string | null;
+    body?: string | null;
+    primaryLabel?: string | null;
+    secondaryLabel?: string | null;
+    image?: (number | null) | Media;
+  };
+  theme?: {
+    brandColor?: string | null;
+    accentColor?: string | null;
   };
   contact?: {
     address?: string | null;
@@ -243,6 +300,92 @@ export interface Media {
   };
 }
 /**
+ * The five latest published items appear on the home page. Save as a draft while not ready.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "posts".
+ */
+export interface Post {
+  id: number;
+  tenant?: (number | null) | Site;
+  title: string;
+  publishedAt: string;
+  category: 'community-service' | 'news' | 'research' | 'award';
+  articleLanguage?: ('id' | 'en') | null;
+  cover?: (number | null) | Media;
+  excerpt?: string | null;
+  /**
+   * For now the news card opens this link (e.g. the article on the old CEIS site). Full news pages come later.
+   */
+  externalUrl?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * Active lecturers appear on the home page and in the lecturer count. Set the status to Hidden to remove one from the site.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "lecturers".
+ */
+export interface Lecturer {
+  id: number;
+  tenant?: (number | null) | Site;
+  name: string;
+  code?: string | null;
+  unit?: (number | null) | Unit;
+  status: 'active' | 'hidden';
+  order?: number | null;
+  photo?: (number | null) | Media;
+  expertise?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Research groups shown on the home page and footer. Lower Order values are shown first.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "units".
+ */
+export interface Unit {
+  id: number;
+  tenant?: (number | null) | Site;
+  /**
+   * ASIC
+   */
+  code: string;
+  /**
+   * For URLs, e.g. asic
+   */
+  slug: string;
+  order?: number | null;
+  color?: ('maroon' | 'gold' | 'slate' | 'teal' | 'navy') | null;
+  name: string;
+  description?: string | null;
+  /**
+   * Pick from the lecturer list.
+   */
+  head?: (number | null) | Lecturer;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Laboratories are listed on the card of their research group.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "labs".
+ */
+export interface Lab {
+  id: number;
+  tenant?: (number | null) | Site;
+  name: string;
+  unit: number | Unit;
+  order?: number | null;
+  description?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * Manager accounts. Admin: full access. Editor: content. Lecturer: own profile (from the next phase).
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -307,8 +450,24 @@ export interface PayloadLockedDocument {
         value: number | SiteSetting;
       } | null)
     | ({
+        relationTo: 'posts';
+        value: number | Post;
+      } | null)
+    | ({
         relationTo: 'media';
         value: number | Media;
+      } | null)
+    | ({
+        relationTo: 'lecturers';
+        value: number | Lecturer;
+      } | null)
+    | ({
+        relationTo: 'units';
+        value: number | Unit;
+      } | null)
+    | ({
+        relationTo: 'labs';
+        value: number | Lab;
       } | null)
     | ({
         relationTo: 'users';
@@ -376,6 +535,52 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         heroEyebrow?: T;
         heroHeadline?: T;
         heroSubheadline?: T;
+        slides?:
+          | T
+          | {
+              image?: T;
+              caption?: T;
+              id?: T;
+            };
+        suggestions?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+      };
+  stats?:
+    | T
+    | {
+        source?: T;
+        value?: T;
+        label?: T;
+        id?: T;
+      };
+  sections?:
+    | T
+    | {
+        newsTitle?: T;
+        newsSubtitle?: T;
+        peopleTitle?: T;
+        peopleSubtitle?: T;
+        groupsTitle?: T;
+        groupsSubtitle?: T;
+      };
+  cta?:
+    | T
+    | {
+        title?: T;
+        body?: T;
+        primaryLabel?: T;
+        secondaryLabel?: T;
+        image?: T;
+      };
+  theme?:
+    | T
+    | {
+        brandColor?: T;
+        accentColor?: T;
       };
   contact?:
     | T
@@ -395,6 +600,23 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   dataNotice?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "posts_select".
+ */
+export interface PostsSelect<T extends boolean = true> {
+  tenant?: T;
+  title?: T;
+  publishedAt?: T;
+  category?: T;
+  articleLanguage?: T;
+  cover?: T;
+  excerpt?: T;
+  externalUrl?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -460,6 +682,51 @@ export interface MediaSelect<T extends boolean = true> {
               filename?: T;
             };
       };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "lecturers_select".
+ */
+export interface LecturersSelect<T extends boolean = true> {
+  tenant?: T;
+  name?: T;
+  code?: T;
+  unit?: T;
+  status?: T;
+  order?: T;
+  photo?: T;
+  expertise?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "units_select".
+ */
+export interface UnitsSelect<T extends boolean = true> {
+  tenant?: T;
+  code?: T;
+  slug?: T;
+  order?: T;
+  color?: T;
+  name?: T;
+  description?: T;
+  head?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "labs_select".
+ */
+export interface LabsSelect<T extends boolean = true> {
+  tenant?: T;
+  name?: T;
+  unit?: T;
+  order?: T;
+  description?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
