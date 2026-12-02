@@ -1,11 +1,10 @@
-import type { ServerProps } from 'payload'
+import { ExternalLink } from 'lucide-react'
 
-/** "View website" link at the bottom of the CMS navigation. */
-export function ViewSiteLink({ i18n }: ServerProps) {
-  const id = i18n?.language !== 'en'
+/** "Lihat situs" link at the bottom of the CMS navigation. */
+export function ViewSiteLink() {
   return (
-    <a className="ceis-viewsite" href={id ? '/id' : '/en'} target="_blank" rel="noreferrer">
-      <span aria-hidden>↗</span> {id ? 'Lihat situs' : 'View website'}
+    <a className="ceis-viewsite" href="/id" target="_blank" rel="noreferrer">
+      <ExternalLink size={15} aria-hidden /> Lihat situs
     </a>
   )
 }

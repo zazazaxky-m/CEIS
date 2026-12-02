@@ -10,6 +10,7 @@ export const Users: CollectionConfig = {
   },
   admin: {
     useAsTitle: 'name',
+    hideAPIURL: true,
     defaultColumns: ['name', 'email', 'role'],
     group: { id: 'Sistem', en: 'System' },
     description: {

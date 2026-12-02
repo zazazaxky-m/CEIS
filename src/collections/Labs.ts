@@ -13,6 +13,7 @@ export const Labs: CollectionConfig = {
   admin: {
     useAsTitle: 'name',
     defaultColumns: ['name', 'unit', 'order'],
+    hideAPIURL: true,
     group: { id: 'Riset', en: 'Research' },
     description: {
       id: 'Laboratorium tampil di kartu kelompok risetnya masing-masing.',
@@ -25,17 +26,23 @@ export const Labs: CollectionConfig = {
     {
       type: 'row',
       fields: [
-        { name: 'name', label: { id: 'Nama', en: 'Name' }, type: 'text', required: true, admin: { width: '50%' } },
+        { name: 'name', label: { id: 'Nama', en: 'Name' }, type: 'text', required: true, admin: { width: '60%' } },
         {
           name: 'unit',
           label: { id: 'Kelompok riset', en: 'Research group' },
           type: 'relationship',
           relationTo: 'units',
           required: true,
-          admin: { width: '30%' },
+          admin: { width: '40%', components: { Cell: '/components/admin/cells#UnitCell' } },
         },
-        { name: 'order', label: { id: 'Urutan', en: 'Order' }, type: 'number', defaultValue: 0, admin: { width: '20%' } },
       ],
+    },
+    {
+      name: 'order',
+      label: { id: 'Urutan', en: 'Order' },
+      type: 'number',
+      defaultValue: 0,
+      admin: { position: 'sidebar', description: { id: 'Angka kecil tampil lebih dulu.', en: 'Lower numbers come first.' } },
     },
     { name: 'description', label: { id: 'Deskripsi', en: 'Description' }, type: 'textarea', localized: true },
   ],

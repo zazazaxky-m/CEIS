@@ -20,6 +20,7 @@ export const Posts: CollectionConfig = {
   admin: {
     useAsTitle: 'title',
     defaultColumns: ['title', 'publishedAt', 'category', '_status'],
+    hideAPIURL: true,
     group: { id: 'Konten', en: 'Content' },
     description: {
       id: 'Lima berita terbaru yang sudah diterbitkan tampil di beranda. Simpan sebagai draf dulu kalau belum siap.',
@@ -36,42 +37,51 @@ export const Posts: CollectionConfig = {
     delete: isStaff,
   },
   fields: [
-    { name: 'title', label: { id: 'Judul', en: 'Title' }, type: 'text', required: true, localized: true },
     {
-      type: 'row',
-      fields: [
-        {
-          name: 'publishedAt',
-          label: { id: 'Tanggal', en: 'Date' },
-          type: 'date',
-          required: true,
-          defaultValue: () => new Date().toISOString(),
-          admin: { width: '35%', date: { pickerAppearance: 'dayOnly', displayFormat: 'd MMMM yyyy' } },
-        },
-        {
-          name: 'category',
-          label: { id: 'Kategori', en: 'Category' },
-          type: 'select',
-          required: true,
-          defaultValue: 'news',
-          options: POST_CATEGORIES,
-          admin: { width: '35%' },
-        },
-        {
-          name: 'articleLanguage',
-          label: { id: 'Bahasa artikel', en: 'Article language' },
-          type: 'select',
-          defaultValue: 'id',
-          options: [
-            { value: 'id', label: 'Bahasa Indonesia' },
-            { value: 'en', label: 'English' },
-          ],
-          admin: { width: '30%' },
-        },
-      ],
+      name: 'title',
+      label: { id: 'Judul', en: 'Title' },
+      type: 'text',
+      required: true,
+      localized: true,
+      admin: { components: { Cell: '/components/admin/cells#PostCell' } },
     },
     { name: 'cover', label: { id: 'Foto sampul', en: 'Cover photo' }, type: 'upload', relationTo: 'media' },
-    { name: 'excerpt', label: { id: 'Ringkasan', en: 'Summary' }, type: 'textarea', localized: true },
+    {
+      name: 'excerpt',
+      label: { id: 'Ringkasan', en: 'Summary' },
+      type: 'textarea',
+      localized: true,
+      admin: { description: { id: 'Dua sampai tiga kalimat. Tampil di kartu berita.', en: 'Two or three sentences, shown on the news card.' } },
+    },
+    // sidebar: when and how the item is listed
+    {
+      name: 'publishedAt',
+      label: { id: 'Tanggal', en: 'Date' },
+      type: 'date',
+      required: true,
+      defaultValue: () => new Date().toISOString(),
+      admin: { position: 'sidebar', date: { pickerAppearance: 'dayOnly', displayFormat: 'd MMMM yyyy' } },
+    },
+    {
+      name: 'category',
+      label: { id: 'Kategori', en: 'Category' },
+      type: 'select',
+      required: true,
+      defaultValue: 'news',
+      options: POST_CATEGORIES,
+      admin: { position: 'sidebar', components: { Cell: '/components/admin/cells#CategoryCell' } },
+    },
+    {
+      name: 'articleLanguage',
+      label: { id: 'Bahasa artikel', en: 'Article language' },
+      type: 'select',
+      defaultValue: 'id',
+      options: [
+        { value: 'id', label: 'Bahasa Indonesia' },
+        { value: 'en', label: 'English' },
+      ],
+      admin: { position: 'sidebar', description: { id: 'Bahasa teks aslinya.', en: 'Language of the original text.' } },
+    },
     {
       name: 'externalUrl',
       label: { id: 'Tautan artikel lengkap', en: 'Full article link' },

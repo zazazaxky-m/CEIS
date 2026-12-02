@@ -20,10 +20,11 @@ export const SiteSettings: CollectionConfig = {
     plural: { id: 'Pengaturan situs', en: 'Site settings' },
   },
   admin: {
-    useAsTitle: 'siteName',
+    useAsTitle: 'shortName',
+    hideAPIURL: true,
     group: { id: 'Konten', en: 'Content' },
     description: {
-      id: 'Teks beranda (judul hero), identitas situs, kontak, dan media sosial. Satu dokumen per situs KK.',
+      id: 'Semua isi beranda: judul besar, foto slideshow, angka, judul seksi, banner, warna, dan kontak. Pilih tab di bawah, ubah, lalu klik Simpan.',
       en: 'Home page text (hero headline), site identity, contact and social media. One document per KK site.',
     },
   },

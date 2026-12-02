@@ -21,6 +21,7 @@ export const Units: CollectionConfig = {
   admin: {
     useAsTitle: 'code',
     defaultColumns: ['code', 'name', 'head', 'order'],
+    hideAPIURL: true,
     group: { id: 'Riset', en: 'Research' },
     description: {
       id: 'Kelompok riset yang tampil di beranda dan footer. Urutan tampil diatur lewat kolom Urutan (kecil tampil dulu).',
@@ -33,27 +34,56 @@ export const Units: CollectionConfig = {
     {
       type: 'row',
       fields: [
-        { name: 'code', label: { id: 'Kode', en: 'Code' }, type: 'text', required: true, admin: { width: '30%', description: 'ASIC' } },
-        { name: 'slug', type: 'text', required: true, index: true, admin: { width: '30%', description: { id: 'Untuk URL, mis. asic', en: 'For URLs, e.g. asic' } } },
-        { name: 'order', label: { id: 'Urutan', en: 'Order' }, type: 'number', defaultValue: 0, admin: { width: '20%' } },
         {
-          name: 'color',
-          label: { id: 'Warna penanda', en: 'Accent colour' },
-          type: 'select',
-          defaultValue: 'maroon',
-          options: UNIT_COLORS,
-          admin: { width: '20%' },
+          name: 'code',
+          label: { id: 'Kode', en: 'Code' },
+          type: 'text',
+          required: true,
+          admin: { width: '30%', placeholder: 'ASIC', components: { Cell: '/components/admin/cells#UnitCodeCell' } },
+        },
+        {
+          name: 'name',
+          label: { id: 'Nama lengkap', en: 'Full name' },
+          type: 'text',
+          required: true,
+          localized: true,
+          admin: { width: '70%', components: { Cell: '/components/admin/cells#TextCell' } },
         },
       ],
     },
-    { name: 'name', label: { id: 'Nama lengkap', en: 'Full name' }, type: 'text', required: true, localized: true },
     { name: 'description', label: { id: 'Deskripsi singkat', en: 'Short description' }, type: 'textarea', localized: true },
     {
       name: 'head',
       label: { id: 'Ketua', en: 'Head' },
       type: 'relationship',
       relationTo: 'lecturers',
-      admin: { description: { id: 'Pilih dari daftar dosen.', en: 'Pick from the lecturer list.' } },
+      admin: {
+        description: { id: 'Pilih dari daftar dosen.', en: 'Pick from the lecturer list.' },
+        components: { Cell: '/components/admin/cells#RelationCell' },
+      },
+    },
+    // sidebar
+    {
+      name: 'color',
+      label: { id: 'Warna penanda', en: 'Accent colour' },
+      type: 'select',
+      defaultValue: 'maroon',
+      options: UNIT_COLORS,
+      admin: { position: 'sidebar' },
+    },
+    {
+      name: 'order',
+      label: { id: 'Urutan', en: 'Order' },
+      type: 'number',
+      defaultValue: 0,
+      admin: { position: 'sidebar', description: { id: 'Angka kecil tampil lebih dulu.', en: 'Lower numbers come first.' } },
+    },
+    {
+      name: 'slug',
+      type: 'text',
+      required: true,
+      index: true,
+      admin: { position: 'sidebar', description: { id: 'Untuk alamat halaman, mis. asic.', en: 'For page addresses, e.g. asic.' } },
     },
   ],
   hooks: {

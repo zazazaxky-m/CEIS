@@ -15,6 +15,7 @@ export const Sites: CollectionConfig = {
   },
   admin: {
     useAsTitle: 'name',
+    hideAPIURL: true,
     defaultColumns: ['name', 'slug', 'domains'],
     group: { id: 'Sistem', en: 'System' },
     description: {

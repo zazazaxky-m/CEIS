@@ -14,6 +14,8 @@ export const Media: CollectionConfig = {
   },
   admin: {
     group: { id: 'Konten', en: 'Content' },
+    hideAPIURL: true,
+    defaultColumns: ['filename', 'alt', 'updatedAt'],
     description: {
       id: 'Foto dan gambar untuk situs. Selalu isi teks alternatif (deskripsi gambar) dalam dua bahasa.',
       en: 'Photos and images for the site. Always fill in the alt text in both languages.',

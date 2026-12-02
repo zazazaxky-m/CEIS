@@ -1,7 +1,6 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
 import { multiTenantPlugin } from '@payloadcms/plugin-multi-tenant'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
-import { en } from '@payloadcms/translations/languages/en'
 import { id } from '@payloadcms/translations/languages/id'
 import path from 'path'
 import { buildConfig } from 'payload'
@@ -34,14 +33,17 @@ export default buildConfig({
       description: 'Pengelola konten website KK CEIS, Telkom University',
       icons: [{ rel: 'icon', type: 'image/svg+xml', url: '/admin-icon.svg' }],
     },
-    // KK CEIS branding and a welcome panel (styles in app/(payload)/custom.scss)
+    dateFormat: 'd MMM yyyy, HH.mm',
+    // KK CEIS branding and our own dashboard (styles in app/(payload)/custom.scss)
     components: {
       graphics: {
         Logo: '/components/admin/Logo#Logo',
         Icon: '/components/admin/Icon#Icon',
       },
-      beforeDashboard: ['/components/admin/Welcome#Welcome'],
       afterNavLinks: ['/components/admin/ViewSiteLink#ViewSiteLink'],
+      views: {
+        dashboard: { Component: '/components/admin/Dashboard#Dashboard' },
+      },
     },
   },
   // Dashboard order: content, research, then system
@@ -51,10 +53,22 @@ export default buildConfig({
   graphQL: {
     disable: true,
   },
-  // Admin panel UI language
+  // Admin panel UI language: Indonesian only, whatever language the browser asks for
   i18n: {
-    supportedLanguages: { id, en },
+    supportedLanguages: { id },
     fallbackLanguage: 'id',
+    // the multi-tenant plugin ships Indonesian strings but forgets to register
+    // them (its language index has no `id`), so they are provided here
+    translations: {
+      id: {
+        'plugin-multi-tenant': {
+          'nav-tenantSelector-label': 'Pilih situs KK',
+          'assign-tenant-button-label': 'Pindahkan ke situs lain',
+          'assign-tenant-modal-title': 'Pindahkan "{{title}}"',
+          'field-assignedTenant-label': 'Situs KK',
+        },
+      } as Record<string, unknown>,
+    },
   },
   // Content localization
   localization: {
@@ -90,18 +104,6 @@ export default buildConfig({
         'site-settings': { isGlobal: true },
       },
       userHasAccessToAllTenants: (user) => hasRole(user, 'admin'),
-      i18n: {
-        translations: {
-          id: {
-            'nav-tenantSelector-label': 'Pilih situs KK',
-            'assign-tenant-button-label': 'Pindahkan ke situs lain',
-            'field-assignedTenant-label': 'Situs KK',
-          },
-          en: {
-            'nav-tenantSelector-label': 'Select KK site',
-          },
-        },
-      },
     }),
   ],
 })

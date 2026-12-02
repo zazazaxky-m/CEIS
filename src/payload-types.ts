@@ -309,11 +309,17 @@ export interface Post {
   id: number;
   tenant?: (number | null) | Site;
   title: string;
+  cover?: (number | null) | Media;
+  /**
+   * Two or three sentences, shown on the news card.
+   */
+  excerpt?: string | null;
   publishedAt: string;
   category: 'community-service' | 'news' | 'research' | 'award';
+  /**
+   * Language of the original text.
+   */
   articleLanguage?: ('id' | 'en') | null;
-  cover?: (number | null) | Media;
-  excerpt?: string | null;
   /**
    * For now the news card opens this link (e.g. the article on the old CEIS site). Full news pages come later.
    */
@@ -332,12 +338,18 @@ export interface Lecturer {
   id: number;
   tenant?: (number | null) | Site;
   name: string;
-  code?: string | null;
   unit?: (number | null) | Unit;
-  status: 'active' | 'hidden';
-  order?: number | null;
-  photo?: (number | null) | Media;
   expertise?: string | null;
+  /**
+   * Head-and-shoulders photo, portrait orientation. Shown as a circle on the home page.
+   */
+  photo?: (number | null) | Media;
+  status: 'active' | 'hidden';
+  code?: string | null;
+  /**
+   * Lower numbers come first.
+   */
+  order?: number | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -350,22 +362,22 @@ export interface Lecturer {
 export interface Unit {
   id: number;
   tenant?: (number | null) | Site;
-  /**
-   * ASIC
-   */
   code: string;
-  /**
-   * For URLs, e.g. asic
-   */
-  slug: string;
-  order?: number | null;
-  color?: ('maroon' | 'gold' | 'slate' | 'teal' | 'navy') | null;
   name: string;
   description?: string | null;
   /**
    * Pick from the lecturer list.
    */
   head?: (number | null) | Lecturer;
+  color?: ('maroon' | 'gold' | 'slate' | 'teal' | 'navy') | null;
+  /**
+   * Lower numbers come first.
+   */
+  order?: number | null;
+  /**
+   * For page addresses, e.g. asic.
+   */
+  slug: string;
   updatedAt: string;
   createdAt: string;
 }
@@ -380,6 +392,9 @@ export interface Lab {
   tenant?: (number | null) | Site;
   name: string;
   unit: number | Unit;
+  /**
+   * Lower numbers come first.
+   */
   order?: number | null;
   description?: string | null;
   updatedAt: string;
@@ -608,11 +623,11 @@ export interface SiteSettingsSelect<T extends boolean = true> {
 export interface PostsSelect<T extends boolean = true> {
   tenant?: T;
   title?: T;
+  cover?: T;
+  excerpt?: T;
   publishedAt?: T;
   category?: T;
   articleLanguage?: T;
-  cover?: T;
-  excerpt?: T;
   externalUrl?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -690,12 +705,12 @@ export interface MediaSelect<T extends boolean = true> {
 export interface LecturersSelect<T extends boolean = true> {
   tenant?: T;
   name?: T;
-  code?: T;
   unit?: T;
-  status?: T;
-  order?: T;
-  photo?: T;
   expertise?: T;
+  photo?: T;
+  status?: T;
+  code?: T;
+  order?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -706,12 +721,12 @@ export interface LecturersSelect<T extends boolean = true> {
 export interface UnitsSelect<T extends boolean = true> {
   tenant?: T;
   code?: T;
-  slug?: T;
-  order?: T;
-  color?: T;
   name?: T;
   description?: T;
   head?: T;
+  color?: T;
+  order?: T;
+  slug?: T;
   updatedAt?: T;
   createdAt?: T;
 }
