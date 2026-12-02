@@ -6,19 +6,20 @@ Website baru Kelompok Keahlian **Control, Electronics and Intelligent Systems (C
 - **Dua bahasa:** URL `/id/...` dan `/en/...`, dengan path yang ikut diterjemahkan (`/id/peneliti` ↔ `/en/researchers`)
 - **Multi-KK:** satu codebase untuk banyak KK (tenant = koleksi `sites`). Container app memilih KK lewat `SITE_SLUG`.
 
-## Menjalankan di lokal
+## Menjalankan di lokal (development)
+
+Cara ini untuk mengubah kode. Kalau hanya ingin mencoba situsnya, pakai Docker (lihat [Deploy](#deploy-produksi)).
 
 Prasyarat: Node.js 24 LTS (26.13+ juga bisa) dan Docker.
 
-```bash
-cp .env.example .env        # isi PAYLOAD_SECRET dan SEED_ADMIN_PASSWORD
-npm install
-npm run db:up               # Postgres dev di localhost:5432 (compose.dev.yaml)
-npm run migrate             # terapkan migrasi database
-npm run seed                # situs CEIS + kk-demo, pengaturan situs, akun admin dari .env
-node scripts/fetch-legacy-assets.mjs   # foto sementara dari web CEIS lama → public/legacy/
-npm run dev
-```
+1. Salin `.env.example` menjadi `.env` (Windows cmd: `copy .env.example .env`), lalu isi `PAYLOAD_SECRET` dan `SEED_ADMIN_PASSWORD`.
+2. Jalankan perintah berikut, satu per satu:
+   - `npm install`: memasang dependensi.
+   - `npm run db:up`: menyalakan Postgres dev di `localhost:5432` (`compose.dev.yaml`).
+   - `npm run migrate`: menerapkan migrasi database.
+   - `npm run seed`: mengisi situs CEIS dan kk-demo, pengaturan situs, serta akun admin dari `.env`.
+   - `node scripts/fetch-legacy-assets.mjs`: mengunduh foto sementara ke `public/legacy/`.
+   - `npm run dev`: menyalakan dev server.
 
 - Situs: http://localhost:3000/id
 - CMS: http://localhost:3000/admin (login pakai `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD`)
