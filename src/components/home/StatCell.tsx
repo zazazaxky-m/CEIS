@@ -1,36 +1,34 @@
-'use client'
-
-import { useState } from 'react'
-
 import { NumberTicker } from '@/components/ui/NumberTicker'
 
 /**
- * One figure in the stats band. Hovering it counts the number up again, lifts
- * it into gold and draws a gold line under the label.
+ * One figure in the stats band. On hover the number rises into gold, a gold
+ * line draws down its divider and a small diamond slides in before the label;
+ * the other figures step back (globals.css, `.stats-cells`).
  */
-export function StatCell({ value, label, delay }: { value: number; label: string; delay: number }) {
-  const [replay, setReplay] = useState(0)
-
+export function StatCell({ value, label, delay, divider }: { value: number; label: string; delay: number; divider: boolean }) {
   return (
-    <div
-      onMouseEnter={() => setReplay((r) => r + 1)}
-      className="group/stat border-gold/35 relative cursor-default px-2 py-3 transition-colors duration-300 lg:border-l lg:px-8 lg:first:border-l-0 lg:first:pl-0"
-    >
-      <span
-        aria-hidden
-        className="pointer-events-none absolute inset-0 -z-0 rounded-xl bg-white/0 transition-colors duration-300 group-hover/stat:bg-white/[0.06] lg:inset-x-2 lg:first:-left-2"
-      />
+    <div className="group/stat relative cursor-default px-2 py-3 transition-opacity duration-500 ease-out lg:px-8 lg:first:pl-0">
+      {divider ? (
+        <>
+          <span aria-hidden className="bg-gold/35 absolute inset-y-0 left-0 hidden w-px lg:block" />
+          <span
+            aria-hidden
+            className="bg-gold-light absolute inset-y-0 left-0 hidden w-px origin-top scale-y-0 transition-transform duration-700 ease-out group-hover/stat:scale-y-100 lg:block"
+          />
+        </>
+      ) : null}
       <NumberTicker
         value={value}
         delay={delay}
-        replay={replay}
-        className="font-display group-hover/stat:text-gold-light relative text-5xl leading-none transition-[color,transform] duration-300 group-hover/stat:-translate-y-1 sm:text-6xl"
+        className="font-display group-hover/stat:text-gold-light text-5xl leading-none transition-[color,transform] duration-500 ease-out group-hover/stat:-translate-y-1 sm:text-6xl"
       />
-      <p className="text-gold-light relative mt-2 text-[15px]">{label}</p>
-      <span
-        aria-hidden
-        className="bg-gold relative mt-3 block h-[2px] w-0 rounded-full transition-[width] duration-500 ease-out group-hover/stat:w-16"
-      />
+      <p className="text-gold-light relative mt-2 text-[15px] transition-transform duration-500 ease-out group-hover/stat:translate-x-3.5">
+        <span
+          aria-hidden
+          className="bg-gold-light absolute top-3 -left-3.5 size-1.5 -translate-y-1/2 scale-0 rotate-45 rounded-[1px] transition-transform duration-500 ease-out group-hover/stat:scale-100"
+        />
+        {label}
+      </p>
     </div>
   )
 }

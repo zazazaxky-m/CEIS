@@ -114,6 +114,42 @@
   letter-spacing: -0.018em;
 }
 
+/* Stats band (StatsSpotlight): gold light and gold hatching follow the mouse */
+.stats-band {
+  --spot-x: 50%;
+  --spot-y: 50%;
+}
+.stats-band__glow,
+.stats-band__hatch {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.stats-band__glow {
+  background: radial-gradient(
+    460px circle at var(--spot-x) var(--spot-y),
+    color-mix(in oklab, var(--gold-light) 20%, transparent),
+    transparent 70%
+  );
+}
+.stats-band__hatch {
+  /* same pattern and box as the faint white hatching, so the lines line up */
+  background: repeating-linear-gradient(135deg, var(--gold-light) 0 1px, transparent 1px 14px);
+  mask-image: radial-gradient(240px circle at var(--spot-x) var(--spot-y), rgb(0 0 0 / 0.4), transparent 75%);
+}
+@media (hover: hover) {
+  .stats-band:hover .stats-band__glow,
+  .stats-band:hover .stats-band__hatch {
+    opacity: 1;
+  }
+  /* the figure under the cursor stays bright, the others step back */
+  .stats-cells:has(> :hover) > :not(:hover) {
+    opacity: 0.5;
+  }
+}
+
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
