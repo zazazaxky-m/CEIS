@@ -41,12 +41,12 @@ export async function NewsSection({ locale }: { locale: Locale }) {
                   sizes="(min-width: 1024px) 680px, 100vw"
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                 />
-                <span className="bg-red absolute top-4 left-4 rounded-full px-3 py-1 text-xs font-semibold text-white">
+                <span className="bg-brand absolute top-4 left-4 rounded-full px-3 py-1 text-xs font-semibold text-white">
                   {t('category')}
                 </span>
               </div>
               <p className="text-slate mt-5 text-sm">{date(featured)}</p>
-              <h3 className="font-display group-hover:text-red mt-2 text-[1.9rem] leading-[1.12] text-balance transition-colors sm:text-[2.2rem]">
+              <h3 className="font-display group-hover:text-brand mt-2 text-[1.9rem] leading-[1.12] text-balance transition-colors sm:text-[2.2rem]">
                 {featured.title}
               </h3>
               <p className="text-slate mt-3 line-clamp-3 max-w-[60ch] leading-relaxed">{featured.excerpt}</p>
@@ -73,7 +73,7 @@ export async function NewsSection({ locale }: { locale: Locale }) {
                     </div>
                     <div className="min-w-0">
                       <p className="text-slate text-[13px]">{date(n)}</p>
-                      <h3 className="group-hover:text-red mt-1 line-clamp-3 font-semibold leading-snug transition-colors">
+                      <h3 className="group-hover:text-brand mt-1 line-clamp-3 font-semibold leading-snug transition-colors">
                         {n.title}
                       </h3>
                     </div>

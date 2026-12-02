@@ -61,7 +61,7 @@ export default async function LocaleLayout({ children, params }: Props) {
           <ThemeProvider>
             <a
               href="#main"
-              className="bg-red sr-only z-[60] rounded-md px-4 py-2 font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+              className="bg-brand sr-only z-[60] rounded-md px-4 py-2 font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
             >
               {t('skipToContent')}
             </a>

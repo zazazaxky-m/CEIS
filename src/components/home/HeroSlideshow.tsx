@@ -93,7 +93,7 @@ export function HeroSlideshow({ slides, labels, children }: Props) {
                 <span
                   key={`p-${index}-${running}`}
                   className={cn(
-                    'bg-red absolute inset-0 origin-left rounded-full',
+                    'bg-gold absolute inset-0 origin-left rounded-full',
                     running ? 'animate-progress' : 'scale-x-100',
                   )}
                   style={{ ['--slide-ms' as string]: `${SLIDE_MS}ms` }}

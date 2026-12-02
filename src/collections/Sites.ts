@@ -17,6 +17,10 @@ export const Sites: CollectionConfig = {
     useAsTitle: 'name',
     defaultColumns: ['name', 'slug', 'domains'],
     group: { id: 'Sistem', en: 'System' },
+    description: {
+      id: 'Daftar situs KK yang dilayani CMS ini. Hanya admin yang perlu mengubahnya.',
+      en: 'The KK websites served by this CMS. Only admins need to change this.',
+    },
   },
   access: {
     read: anyone,

@@ -12,6 +12,10 @@ export const Users: CollectionConfig = {
     useAsTitle: 'name',
     defaultColumns: ['name', 'email', 'role'],
     group: { id: 'Sistem', en: 'System' },
+    description: {
+      id: 'Akun pengelola. Admin: semua akses. Editor: konten. Dosen: profilnya sendiri (mulai tahap berikutnya).',
+      en: 'Manager accounts. Admin: full access. Editor: content. Lecturer: own profile (from the next phase).',
+    },
   },
   auth: {
     maxLoginAttempts: 5,

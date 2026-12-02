@@ -15,7 +15,11 @@ export const SiteSettings: CollectionConfig = {
   },
   admin: {
     useAsTitle: 'siteName',
-    group: { id: 'Sistem', en: 'System' },
+    group: { id: 'Konten', en: 'Content' },
+    description: {
+      id: 'Teks beranda (judul hero), identitas situs, kontak, dan media sosial. Satu dokumen per situs KK.',
+      en: 'Home page text (hero headline), site identity, contact and social media. One document per KK site.',
+    },
   },
   access: {
     read: anyone,

@@ -67,10 +67,10 @@ export interface Config {
   };
   blocks: {};
   collections: {
-    sites: Site;
     'site-settings': SiteSetting;
     media: Media;
     users: User;
+    sites: Site;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -78,10 +78,10 @@ export interface Config {
   };
   collectionsJoins: {};
   collectionsSelect: {
-    sites: SitesSelect<false> | SitesSelect<true>;
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
+    sites: SitesSelect<false> | SitesSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -122,29 +122,8 @@ export interface UserAuthOperations {
   };
 }
 /**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "sites".
- */
-export interface Site {
-  id: number;
-  name: string;
-  /**
-   * Used by the SITE_SLUG env var, e.g. "ceis".
-   */
-  slug: string;
-  domains?: string[] | null;
-  /**
-   * Telkom University = I862893732
-   */
-  openalexInstitutionIds?: string[] | null;
-  rorIds?: string[] | null;
-  brand?: {
-    accentColor?: string | null;
-  };
-  updatedAt: string;
-  createdAt: string;
-}
-/**
+ * Home page text (hero headline), site identity, contact and social media. One document per KK site.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site-settings".
  */
@@ -181,6 +160,33 @@ export interface SiteSetting {
   createdAt: string;
 }
 /**
+ * The KK websites served by this CMS. Only admins need to change this.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "sites".
+ */
+export interface Site {
+  id: number;
+  name: string;
+  /**
+   * Used by the SITE_SLUG env var, e.g. "ceis".
+   */
+  slug: string;
+  domains?: string[] | null;
+  /**
+   * Telkom University = I862893732
+   */
+  openalexInstitutionIds?: string[] | null;
+  rorIds?: string[] | null;
+  brand?: {
+    accentColor?: string | null;
+  };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Photos and images for the site. Always fill in the alt text in both languages.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media".
  */
@@ -237,6 +243,8 @@ export interface Media {
   };
 }
 /**
+ * Manager accounts. Admin: full access. Editor: content. Lecturer: own profile (from the next phase).
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
@@ -295,10 +303,6 @@ export interface PayloadLockedDocument {
   id: number;
   document?:
     | ({
-        relationTo: 'sites';
-        value: number | Site;
-      } | null)
-    | ({
         relationTo: 'site-settings';
         value: number | SiteSetting;
       } | null)
@@ -309,6 +313,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'users';
         value: number | User;
+      } | null)
+    | ({
+        relationTo: 'sites';
+        value: number | Site;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -351,24 +359,6 @@ export interface PayloadMigration {
   batch?: number | null;
   updatedAt: string;
   createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "sites_select".
- */
-export interface SitesSelect<T extends boolean = true> {
-  name?: T;
-  slug?: T;
-  domains?: T;
-  openalexInstitutionIds?: T;
-  rorIds?: T;
-  brand?:
-    | T
-    | {
-        accentColor?: T;
-      };
-  updatedAt?: T;
-  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -501,6 +491,24 @@ export interface UsersSelect<T extends boolean = true> {
         createdAt?: T;
         expiresAt?: T;
       };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "sites_select".
+ */
+export interface SitesSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  domains?: T;
+  openalexInstitutionIds?: T;
+  rorIds?: T;
+  brand?:
+    | T
+    | {
+        accentColor?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

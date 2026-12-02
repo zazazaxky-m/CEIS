@@ -89,7 +89,9 @@
       "subtitle": "Setiap kelompok punya laboratorium dan fokus riset sendiri.",
       "head": "Ketua",
       "labs": "Laboratorium",
-      "more": "Lihat kelompok riset"
+      "more": "Lihat kelompok riset",
+      "members": "Anggota",
+      "memberCount": "{count} dosen"
     },
     "cta": {
       "title": "Mari berkolaborasi",

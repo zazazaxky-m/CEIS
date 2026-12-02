@@ -29,8 +29,6 @@ export const RESEARCH_GROUPS: ReadonlyArray<{
   slug: string
   color: string
   head: string
-  photo: string
-  photoPosition?: string
   labs: readonly string[]
 }> = [
   {
@@ -38,8 +36,6 @@ export const RESEARCH_GROUPS: ReadonlyArray<{
     slug: 'asic',
     color: 'var(--g-asic)',
     head: 'Erwin Susanto, S.T., M.T., Ph.D.',
-    photo: '/legacy/group-asic-robotkit.jpg',
-    photoPosition: '38% 50%',
     labs: ['INACOS', 'EIRRG (Robotika)', 'ELITIA & IoT', 'Engineering Service Community'],
   },
   {
@@ -47,8 +43,6 @@ export const RESEARCH_GROUPS: ReadonlyArray<{
     slug: 'reaee',
     color: 'var(--g-reaee)',
     head: 'Husneni Mukhtar, S.Si., M.T., Ph.D.',
-    photo: '/legacy/group-reaee.jpg',
-    photoPosition: '45% 88%',
     labs: ['Renewable Energy & Smart Grid', 'BioSPIN', 'Mikroprosesor & Antarmuka', 'Teknik Digital'],
   },
   {
@@ -56,8 +50,6 @@ export const RESEARCH_GROUPS: ReadonlyArray<{
     slug: 'edes',
     color: 'var(--g-edes)',
     head: 'Dr. Rizki Ardianto Priramadhi, S.T., M.T.',
-    photo: '/legacy/group-edes.png',
-    photoPosition: '50% 40%',
     labs: ['Electronic Design'],
   },
 ]

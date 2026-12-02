@@ -54,7 +54,7 @@ export function MobileNav({ buttonClassName }: { buttonClassName?: string }) {
           <ul className="px-5 pt-3">
             {PRIMARY_NAV.map((item) => (
               <li key={item.href} className="border-line border-b">
-                <NavLink href={item.href} className="font-display block py-4 text-[1.75rem] leading-none" activeClassName="text-red">
+                <NavLink href={item.href} className="font-display block py-4 text-[1.75rem] leading-none" activeClassName="text-brand">
                   {t(`nav.${item.key}`)}
                 </NavLink>
               </li>
@@ -63,7 +63,7 @@ export function MobileNav({ buttonClassName }: { buttonClassName?: string }) {
           <ul className="grid grid-cols-2 gap-x-4 px-5 py-5">
             {SECONDARY_NAV.map((item) => (
               <li key={item.href}>
-                <NavLink href={item.href} className="text-slate block py-2 text-[15px]" activeClassName="text-red">
+                <NavLink href={item.href} className="text-slate block py-2 text-[15px]" activeClassName="text-brand">
                   {t(`nav.${item.key}`)}
                 </NavLink>
               </li>

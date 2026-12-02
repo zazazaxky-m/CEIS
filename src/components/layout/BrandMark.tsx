@@ -13,7 +13,7 @@ export async function BrandMark({ shortName }: { shortName: string }) {
     <Link href="/" className="flex items-center gap-3" aria-label={t('a11y.home')}>
       <span
         aria-hidden
-        className="bg-red grid size-9 place-items-center rounded-lg text-[10.5px] font-extrabold tracking-wide text-white shadow-[inset_0_-2px_0_rgba(0,0,0,0.18)]"
+        className="bg-brand grid size-9 place-items-center rounded-lg text-[10.5px] font-extrabold tracking-wide text-white shadow-[inset_0_-3px_0_var(--gold)]"
       >
         {code.slice(0, 4)}
       </span>

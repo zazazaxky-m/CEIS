@@ -89,7 +89,9 @@
       "subtitle": "Each group has its own laboratories and research focus.",
       "head": "Head",
       "labs": "Laboratories",
-      "more": "View research group"
+      "more": "View research group",
+      "members": "Members",
+      "memberCount": "{count} lecturers"
     },
     "cta": {
       "title": "Let's work together",

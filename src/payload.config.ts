@@ -27,9 +27,21 @@ export default buildConfig({
     },
     meta: {
       titleSuffix: ' · CMS KK CEIS',
+      description: 'Pengelola konten website KK CEIS, Telkom University',
+      icons: [{ rel: 'icon', type: 'image/svg+xml', url: '/admin-icon.svg' }],
+    },
+    // KK CEIS branding and a welcome panel (styles in app/(payload)/custom.scss)
+    components: {
+      graphics: {
+        Logo: '/components/admin/Logo#Logo',
+        Icon: '/components/admin/Icon#Icon',
+      },
+      beforeDashboard: ['/components/admin/Welcome#Welcome'],
+      afterNavLinks: ['/components/admin/ViewSiteLink#ViewSiteLink'],
     },
   },
-  collections: [Sites, SiteSettings, Media, Users],
+  // Dashboard order: content first, system last
+  collections: [SiteSettings, Media, Users, Sites],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   graphQL: {

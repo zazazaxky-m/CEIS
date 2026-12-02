@@ -31,7 +31,7 @@ export async function SiteHeader({ settings }: { settings: SiteSetting | null })
                 <NavLink
                   href={item.href}
                   className="relative flex items-center text-[15px] font-medium opacity-80 transition-opacity hover:opacity-100"
-                  activeClassName="opacity-100 after:bg-red after:absolute after:inset-x-0 after:-bottom-px after:h-[3px]"
+                  activeClassName="opacity-100 after:bg-gold after:absolute after:inset-x-0 after:-bottom-px after:h-[3px]"
                 >
                   {t(`nav.${item.key}`)}
                 </NavLink>

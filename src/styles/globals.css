@@ -5,9 +5,10 @@
 
 /*
  * Design tokens — Telkom University campus identity.
- * Red is the brand colour and is used with confidence (bands, buttons,
- * highlights); maroon anchors the footer. Exact Tel-U values are pending the
- * official brand guide: --red is the closest match until then.
+ * --brand is Tel-U maroon (#9f1521, the primary colour of telkomuniversity.ac.id)
+ * and is used with confidence (bands, buttons, highlights). Gold is the
+ * sweetener: thin accent lines, labels and hover states only, never large fills.
+ * The darkest maroon anchors the footer.
  */
 :root {
   --paper: #ffffff;
@@ -15,17 +16,21 @@
   --ink: #17171a;
   --slate: #5b5f68;
   --line: #e4e5e9;
-  --red: #c4161c;
-  --red-deep: #9e1016;
-  --red-soft: #fdecec;
-  --maroon: #2b0a0d;
-  --maroon-line: #4a1a1e;
+  --brand: #9f1521;
+  --brand-deep: #7a0f19;
+  --brand-soft: #f8ecee;
+  --gold: #c9a24a; /* accent lines, dots, borders */
+  --gold-text: #876418; /* gold that is readable as text on white */
+  --gold-light: #e9cf8f; /* gold on maroon / dark backgrounds */
+  --maroon: #2a0a0f;
+  --maroon-line: #4a1a22;
   --on-dark: #f6f3f3;
-  --on-dark-muted: #c9b9ba;
+  --on-dark-muted: #cdbcbe;
 
-  --g-asic: #d97706;
-  --g-reaee: #0d9488;
-  --g-edes: #2563eb;
+  /* research-group accents, harmonised with maroon + gold */
+  --g-asic: #9f1521;
+  --g-reaee: #b8862b;
+  --g-edes: #3f5675;
 }
 
 .dark {
@@ -34,15 +39,18 @@
   --ink: #f2f2f3;
   --slate: #a3a6ae;
   --line: #2a2a30;
-  --red: #ef3b42;
-  --red-deep: #c4161c;
-  --red-soft: #3a1214;
-  --maroon: #1a0507;
-  --maroon-line: #36100f;
+  --brand: #c43a47;
+  --brand-deep: #8f131e;
+  --brand-soft: #3a1219;
+  --gold: #d6b25e;
+  --gold-text: #e2c47c;
+  --gold-light: #ecd59c;
+  --maroon: #1a0508;
+  --maroon-line: #3a1218;
 
-  --g-asic: #f59e0b;
-  --g-reaee: #2dd4bf;
-  --g-edes: #60a5fa;
+  --g-asic: #e0626d;
+  --g-reaee: #d9ad55;
+  --g-edes: #8ea6c8;
 }
 
 @theme inline {
@@ -54,9 +62,12 @@
   --color-ink: var(--ink);
   --color-slate: var(--slate);
   --color-line: var(--line);
-  --color-red: var(--red);
-  --color-red-deep: var(--red-deep);
-  --color-red-soft: var(--red-soft);
+  --color-brand: var(--brand);
+  --color-brand-deep: var(--brand-deep);
+  --color-brand-soft: var(--brand-soft);
+  --color-gold: var(--gold);
+  --color-gold-text: var(--gold-text);
+  --color-gold-light: var(--gold-light);
   --color-maroon: var(--maroon);
   --color-maroon-line: var(--maroon-line);
   --color-on-dark: var(--on-dark);
@@ -115,11 +126,11 @@
     text-rendering: optimizeLegibility;
   }
   :focus-visible {
-    outline: 2px solid var(--red);
+    outline: 2px solid var(--brand);
     outline-offset: 2px;
   }
   ::selection {
-    background: var(--red);
+    background: var(--brand);
     color: #fff;
   }
 }

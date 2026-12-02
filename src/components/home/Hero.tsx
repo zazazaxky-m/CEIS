@@ -32,7 +32,7 @@ export async function Hero({ locale, home }: Props) {
           {home?.heroEyebrow ? (
             <BlurFade inView={false} delay={0.05}>
               <p className="flex items-center gap-3 text-[15px] text-white/85">
-                <span aria-hidden className="bg-red h-[3px] w-8 rounded-full" />
+                <span aria-hidden className="bg-gold h-[3px] w-8 rounded-full" />
                 {home.heroEyebrow}
               </p>
             </BlurFade>
@@ -69,7 +69,7 @@ export async function Hero({ locale, home }: Props) {
               />
               <button
                 type="submit"
-                className="bg-red hover:bg-red-deep h-12 shrink-0 rounded-xl px-6 text-[15px] font-semibold text-white transition-colors"
+                className="bg-brand hover:bg-brand-deep h-12 shrink-0 rounded-xl px-6 text-[15px] font-semibold text-white transition-colors"
               >
                 {t('searchButton')}
               </button>
@@ -80,7 +80,7 @@ export async function Hero({ locale, home }: Props) {
                 <Link
                   key={s}
                   href={{ pathname: '/search', query: { q: s } }}
-                  className="rounded-full border border-white/25 bg-white/10 px-3 py-1 backdrop-blur-sm transition-colors hover:border-white/60 hover:bg-white/20"
+                  className="rounded-full border border-white/25 bg-white/10 px-3 py-1 backdrop-blur-sm transition-colors hover:border-gold-light hover:bg-white/20"
                 >
                   {s}
                 </Link>

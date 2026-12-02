@@ -1,0 +1,214 @@
+// CMS (Payload admin) theme for KK CEIS: Telkom University maroon with a gold accent.
+// Only overrides Payload's own variables/classes; the public site's Tailwind CSS is never loaded here.
+
+:root {
+  --ceis-maroon: #9f1521;
+  --ceis-maroon-deep: #7a0f19;
+  --ceis-maroon-soft: #f8ecee;
+  --ceis-gold: #c9a24a;
+  --ceis-gold-text: #876418;
+}
+
+html[data-theme='dark'] {
+  --ceis-maroon: #c43a47;
+  --ceis-maroon-deep: #9f1521;
+  --ceis-maroon-soft: #3a1219;
+  --ceis-gold: #d6b25e;
+  --ceis-gold-text: #e2c47c;
+}
+
+// ---------- brand marks ----------
+.ceis-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+.ceis-logo__tile,
+.ceis-icon {
+  display: inline-grid;
+  place-items: center;
+  background: var(--ceis-maroon);
+  color: #fff;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  box-shadow: inset 0 -3px 0 var(--ceis-gold);
+}
+.ceis-logo__tile {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  font-size: 14px;
+}
+.ceis-logo__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+  text-align: left;
+  strong {
+    font-size: 22px;
+    color: var(--theme-text);
+  }
+  span {
+    font-size: 14px;
+    color: var(--theme-elevation-500);
+  }
+}
+.ceis-icon {
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 6px;
+  font-size: 9.5px;
+  line-height: 22px;
+  box-shadow: inset 0 -2px 0 var(--ceis-gold);
+}
+// Payload's header slot for the icon is 18×18; let the wordmark size itself
+.step-nav__home:has(.ceis-icon) {
+  width: auto;
+  height: auto;
+}
+
+// ---------- buttons, links, focus ----------
+.btn--style-primary {
+  --bg-color: var(--ceis-maroon);
+  --hover-bg: var(--ceis-maroon-deep);
+  --color: #fff;
+  --hover-color: #fff;
+}
+.btn--style-primary:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline-color: var(--ceis-gold);
+}
+::selection {
+  background: var(--ceis-maroon);
+  color: #fff;
+}
+
+// active tab underline in gold
+.tabs-field__tab-button--active:after {
+  background: var(--ceis-gold) !important;
+}
+
+// ---------- dashboard ----------
+.card {
+  border-top: 3px solid var(--ceis-maroon);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+.card--has-onclick:hover {
+  transform: translateY(-2px);
+  border-top-color: var(--ceis-gold);
+  box-shadow: 0 14px 30px -18px rgba(122, 15, 25, 0.45);
+}
+
+.ceis-welcome {
+  position: relative;
+  overflow: hidden;
+  margin: 0 0 calc(var(--base) * 2);
+  padding: 28px 32px;
+  border-radius: var(--style-radius-l);
+  background: linear-gradient(120deg, var(--ceis-maroon-deep), var(--ceis-maroon));
+  color: #fff;
+
+  &::after {
+    // subtle gold glow in the corner
+    content: '';
+    position: absolute;
+    right: -80px;
+    top: -80px;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201, 162, 74, 0.35), transparent 70%);
+    pointer-events: none;
+  }
+}
+.ceis-welcome__rule {
+  display: block;
+  width: 40px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--ceis-gold);
+  margin-bottom: 14px;
+}
+.ceis-welcome__title {
+  margin: 0;
+  color: #fff;
+  font-size: 26px;
+  line-height: 1.2;
+}
+.ceis-welcome__intro {
+  max-width: 72ch;
+  margin: 10px 0 0;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.6;
+}
+.ceis-welcome__actions {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ceis-welcome__action {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  height: 100%;
+  padding: 14px 16px;
+  border-radius: var(--style-radius-m);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #fff;
+  text-decoration: none;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+
+  strong {
+    font-size: 15px;
+  }
+  span {
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  strong span {
+    color: #e9cf8f;
+    font-size: inherit;
+  }
+  &:hover,
+  &:focus-visible {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: #e9cf8f;
+    transform: translateY(-1px);
+  }
+}
+.ceis-welcome__soon {
+  position: relative;
+  z-index: 1;
+  margin: 18px 0 0;
+  font-size: 13px;
+  color: #e9cf8f;
+}
+
+// ---------- navigation ----------
+.ceis-viewsite {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 6px 0;
+  color: var(--ceis-maroon);
+  font-weight: 600;
+  text-decoration: none;
+  &:hover {
+    color: var(--ceis-gold-text);
+  }
+}
