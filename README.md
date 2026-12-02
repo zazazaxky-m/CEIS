@@ -67,18 +67,48 @@ tests/unit  tests/e2e        Vitest dan Playwright
 
 ## Deploy (produksi)
 
-`compose.yaml` menjalankan PostgreSQL dan aplikasi. Aplikasi hanya mendengarkan di `127.0.0.1:${APP_PORT}`, dan reverse proxy (Caddy) menangani HTTPS di depannya. Untuk development, tetap pakai `compose.dev.yaml` dan `npm run dev`.
+`compose.yaml` menjalankan PostgreSQL dan aplikasi. Aplikasi hanya mendengarkan di `127.0.0.1:${APP_PORT}`, dan reverse proxy (Caddy) menangani HTTPS di depannya. Untuk development, tetap pakai `compose.dev.yaml` dan `npm run dev`. Cara ini juga bisa dipakai untuk mencoba situs di komputer sendiri (Windows: Docker Desktop dengan WSL2).
+
+> **Windows:** ketik atau tempel perintah **satu per satu**. Di Command Prompt (cmd), tanda `#` tidak dianggap komentar, sehingga perintah yang diberi komentar di ujungnya akan rusak. Untuk menyalin file, cmd memakai `copy`, bukan `cp`.
+
+1. Salin `.env.example` menjadi `.env`. Linux/Mac: `cp .env.example .env`. Windows cmd: `copy .env.example .env`.
+2. Isi `.env`:
+   - `POSTGRES_PASSWORD`: password bebas;
+   - `DATABASE_URL=postgres://ceis:<password yang sama>@db:5432/ceis`;
+   - `PAYLOAD_SECRET`: teks acak yang panjang;
+   - `NEXT_PUBLIC_SITE_URL`: `http://localhost:3410` untuk dicoba di komputer sendiri, atau domain HTTPS di server;
+   - `SEED_ADMIN_EMAIL` dan `SEED_ADMIN_PASSWORD`: akun admin CMS.
+3. Jalankan perintah berikut, satu per satu:
 
 ```bash
-cp .env.example .env    # isi DATABASE_URL (host db), POSTGRES_PASSWORD, PAYLOAD_SECRET, NEXT_PUBLIC_SITE_URL, SEED_ADMIN_*
 docker compose build
+```
+
+```bash
 docker compose up -d db
-docker compose run --rm migrate                # migrasi database
-docker compose run --rm migrate npm run seed   # hanya saat instalasi pertama
+```
+
+Migrasi database:
+
+```bash
+docker compose run --rm migrate
+```
+
+Isi data awal (hanya saat instalasi pertama):
+
+```bash
+docker compose run --rm migrate npm run seed
+```
+
+```bash
 docker compose up -d app
 ```
 
-Saat update kode: `docker compose build && docker compose run --rm migrate && docker compose up -d app`. Kalau `NEXT_PUBLIC_SITE_URL` berubah, image wajib dibangun ulang, karena nilainya ditanam saat build.
+4. Buka `http://localhost:3410/id`. CMS ada di `http://localhost:3410/admin`.
+
+Saat update kode, jalankan `docker compose build`, lalu `docker compose run --rm migrate`, lalu `docker compose up -d app`. Kalau `NEXT_PUBLIC_SITE_URL` berubah, image wajib dibangun ulang, karena nilainya ditanam saat build.
+
+Di jaringan kampus Tel-U, web CEIS lama tidak bisa diakses dari dalam. Saat build, foto sementara otomatis diambil dari salinannya di `https://ceis2.zacky.cloud`, dan pesan "old CEIS site unreachable" itu normal.
 
 Contoh blok Caddy:
 
