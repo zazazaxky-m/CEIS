@@ -9,12 +9,18 @@
 #
 # All settings come from .env (see .env.example). Changing NEXT_PUBLIC_SITE_URL
 # requires a rebuild, because it is inlined at build time.
+# DATABASE_URL is built here from POSTGRES_PASSWORD and always points at the
+# bundled `db` service (any DATABASE_URL in .env is ignored by this stack), so
+# use letters and digits only in POSTGRES_PASSWORD.
 name: ceis2
 
 x-build: &build
   context: .
   args:
     NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:?Set NEXT_PUBLIC_SITE_URL in .env}
+
+x-db-url: &db-url
+  DATABASE_URL: postgres://ceis:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@db:5432/ceis
 
 services:
   db:
@@ -38,6 +44,7 @@ services:
       <<: *build
       target: app
     env_file: .env
+    environment: *db-url
     restart: unless-stopped
     ports:
       - '127.0.0.1:${APP_PORT:-3410}:3000'
@@ -54,6 +61,7 @@ services:
       <<: *build
       target: tools
     env_file: .env
+    environment: *db-url
     profiles: ['tools']
     depends_on:
       db:

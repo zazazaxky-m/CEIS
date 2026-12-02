@@ -12,7 +12,7 @@ Cara ini untuk mengubah kode. Kalau hanya ingin mencoba situsnya, pakai Docker (
 
 Prasyarat: Node.js 24 LTS (26.13+ juga bisa) dan Docker.
 
-1. Salin `.env.example` menjadi `.env` (Windows cmd: `copy .env.example .env`), lalu isi `PAYLOAD_SECRET` dan `SEED_ADMIN_PASSWORD`.
+1. Salin `.env.example` menjadi `.env` (Windows cmd: `copy .env.example .env`). Isi `PAYLOAD_SECRET` dan `SEED_ADMIN_PASSWORD`, lalu ubah `NEXT_PUBLIC_SITE_URL` menjadi `http://localhost:3000`.
 2. Jalankan perintah berikut, satu per satu:
    - `npm install`: memasang dependensi.
    - `npm run db:up`: menyalakan Postgres dev di `localhost:5432` (`compose.dev.yaml`).
@@ -74,11 +74,10 @@ tests/unit  tests/e2e        Vitest dan Playwright
 
 1. Salin `.env.example` menjadi `.env`. Linux/Mac: `cp .env.example .env`. Windows cmd: `copy .env.example .env`.
 2. Isi `.env`:
-   - `POSTGRES_PASSWORD`: password bebas;
-   - `DATABASE_URL=postgres://ceis:<password yang sama>@db:5432/ceis`;
-   - `PAYLOAD_SECRET`: teks acak yang panjang;
-   - `NEXT_PUBLIC_SITE_URL`: `http://localhost:3410` untuk dicoba di komputer sendiri, atau domain HTTPS di server;
-   - `SEED_ADMIN_EMAIL` dan `SEED_ADMIN_PASSWORD`: akun admin CMS.
+   - `POSTGRES_PASSWORD`: password database, cukup huruf dan angka saja. `DATABASE_URL` dibuat otomatis oleh `compose.yaml` dan selalu mengarah ke container `db`, jadi baris `DATABASE_URL` di `.env` tidak perlu diubah.
+   - `PAYLOAD_SECRET`: teks acak yang panjang.
+   - `NEXT_PUBLIC_SITE_URL`: `http://localhost:3410` untuk dicoba di komputer sendiri, atau domain HTTPS di server.
+   - `SEED_ADMIN_EMAIL` dan `SEED_ADMIN_PASSWORD`: akun admin CMS. Password-nya jangan dibiarkan `change-me`.
 3. Jalankan perintah berikut, satu per satu:
 
 ```bash
